@@ -1,0 +1,11 @@
+<mujoco model="simple">
+  <option timestep="0.002"/>
+  <worldbody>
+    <light pos="0 0 3"/>
+    <geom name="ground" type="plane" size="2 2 0.1" solref="0.02 0.2"/>
+    <body name="ball" pos="0 0 1">
+      <freejoint/>
+      <geom name="ball_geom" type="sphere" size="0.1" mass="1" solref="0.02 0.2"/>
+    </body>
+  </worldbody>
+</mujoco>

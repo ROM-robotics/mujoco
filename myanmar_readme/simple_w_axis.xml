@@ -1,0 +1,26 @@
+<mujoco model="simple">
+  <option timestep="0.002"/>
+  <worldbody>
+    <light pos="0 0 3"/>
+    <geom name="ground" type="plane" size="2 2 0.1"/>
+    <!-- World XYZ axes: X red, Y green, Z blue. -->
+    <site name="world_x" type="cylinder" size="0.006 0.18"
+          pos="0.18 0 0" quat="0.707107 0 0.707107 0" rgba="1 0 0 1"/>
+    <site name="world_y" type="cylinder" size="0.006 0.18"
+          pos="0 0.18 0" quat="0.707107 -0.707107 0 0" rgba="0 1 0 1"/>
+    <site name="world_z" type="cylinder" size="0.006 0.18"
+          pos="0 0 0.18" rgba="0 0 1 1"/>
+    <body name="ball" pos="0 0 1">
+      <freejoint/>
+      <geom name="ball_geom" type="sphere" size="0.1" mass="1"/>
+      <!-- Ball-local XYZ axes, attached to and moving with the ball. -->
+      <site name="ball_x" type="cylinder" size="0.004 0.09"
+            pos="0.09 0 0" quat="0.707107 0 0.707107 0" rgba="1 0 0 1"/>
+      <site name="ball_y" type="cylinder" size="0.004 0.09"
+            pos="0 0.09 0" quat="0.707107 -0.707107 0 0" rgba="0 1 0 1"/>
+      <site name="ball_z" type="cylinder" size="0.004 0.09"
+            pos="0 0 0.09" rgba="0 0 1 1"/>
+    </body>
+  </worldbody>
+</mujoco>
+
