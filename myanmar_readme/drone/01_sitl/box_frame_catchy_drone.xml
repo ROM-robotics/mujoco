@@ -1,0 +1,94 @@
+<mujoco model="square_capture_drone">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <material name="frame_mat" rgba="0.14 0.14 0.16 1" specular="0.4" shininess="0.3"/>
+    <material name="joint_mat" rgba="0.72 0.74 0.78 1" specular="0.2" shininess="0.2"/>
+    <material name="arm_mat" rgba="0.55 0.58 0.62 1" specular="0.3" shininess="0.25"/>
+    <material name="rotor_mat" rgba="0.25 0.65 0.95 0.45"/>
+    <material name="net_mat" rgba="0.9 0.9 0.9 0.35"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.2 0.25 0.3" rgb2="0.3 0.35 0.4" width="512" height="512"/>
+    <material name="floor_mat" texture="grid" texrepeat="10 10" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="20 20 0.1" material="floor_mat" contype="1" conaffinity="1"/>
+
+    <!-- Main Square/Box Capture Frame (e.g., 0.8m x 0.8m x 0.4m half-extents: hx=0.4, hy=0.4, hz=0.2) -->
+    <body name="capture_drone" pos="0 0 1.2">
+      <freejoint name="root_free"/>
+
+      <!-- Center hub / electronics mass -->
+      <inertial pos="0 0 0" mass="1.8" diaginertia="0.04 0.04 0.06"/>
+      <geom name="center_hub" type="box" size="0.08 0.08 0.04" material="frame_mat" contype="0" conaffinity="0"/>
+
+      <!-- 4 Vertical Corner Posts at (±0.4, ±0.4) with length 0.4m (z from -0.2 to +0.2) -->
+      <geom name="post_fl" type="cylinder" fromto=" 0.4  0.4 -0.2  0.4  0.4  0.2" size="0.012" material="frame_mat" mass="0.08"/>
+      <geom name="post_fr" type="cylinder" fromto=" 0.4 -0.4 -0.2  0.4 -0.4  0.2" size="0.012" material="frame_mat" mass="0.08"/>
+      <geom name="post_rl" type="cylinder" fromto="-0.4  0.4 -0.2 -0.4  0.4  0.2" size="0.012" material="frame_mat" mass="0.08"/>
+      <geom name="post_rr" type="cylinder" fromto="-0.4 -0.4 -0.2 -0.4 -0.4  0.2" size="0.012" material="frame_mat" mass="0.08"/>
+
+      <!-- Top Square Bars (z = +0.2) -->
+      <geom name="top_front" type="cylinder" fromto=" 0.4 -0.4  0.2  0.4  0.4  0.2" size="0.01" material="frame_mat" mass="0.06"/>
+      <geom name="top_back"  type="cylinder" fromto="-0.4 -0.4  0.2 -0.4  0.4  0.2" size="0.01" material="frame_mat" mass="0.06"/>
+      <geom name="top_left"  type="cylinder" fromto="-0.4  0.4  0.2  0.4  0.4  0.2" size="0.01" material="frame_mat" mass="0.06"/>
+      <geom name="top_right" type="cylinder" fromto="-0.4 -0.4  0.2  0.4 -0.4  0.2" size="0.01" material="frame_mat" mass="0.06"/>
+
+      <!-- Bottom Square Bars (z = -0.2) -->
+      <geom name="bot_front" type="cylinder" fromto=" 0.4 -0.4 -0.2  0.4  0.4 -0.2" size="0.01" material="frame_mat" mass="0.06"/>
+      <geom name="bot_back"  type="cylinder" fromto="-0.4 -0.4 -0.2 -0.4  0.4 -0.2" size="0.01" material="frame_mat" mass="0.06"/>
+      <geom name="bot_left"  type="cylinder" fromto="-0.4  0.4 -0.2  0.4  0.4 -0.2" size="0.01" material="frame_mat" mass="0.06"/>
+      <geom name="bot_right" type="cylinder" fromto="-0.4 -0.4 -0.2  0.4 -0.4 -0.2" size="0.01" material="frame_mat" mass="0.06"/>
+
+      <!-- Corner Joint Caps (visual + light collision) -->
+      <geom name="j_t_fl" type="sphere" pos=" 0.4  0.4  0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_t_fr" type="sphere" pos=" 0.4 -0.4  0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_t_rl" type="sphere" pos="-0.4  0.4  0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_t_rr" type="sphere" pos="-0.4 -0.4  0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_b_fl" type="sphere" pos=" 0.4  0.4 -0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_b_fr" type="sphere" pos=" 0.4 -0.4 -0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_b_rl" type="sphere" pos="-0.4  0.4 -0.2" size="0.022" material="joint_mat" mass="0.02"/>
+      <geom name="j_b_rr" type="sphere" pos="-0.4 -0.4 -0.2" size="0.022" material="joint_mat" mass="0.02"/>
+
+      <!-- Side Motor Arms & Rotor Sites (4 corners extending outward) -->
+      <!-- Front-Left -->
+      <geom name="arm_fl" type="box" pos="0.48 0.48 0.05" size="0.08 0.018 0.015" quat="0.9239 0 0 0.3827" material="arm_mat" mass="0.07"/>
+      <site name="rotor_fl" pos="0.54 0.54 0.07" size="0.02"/>
+      <geom name="disc_fl" type="cylinder" pos="0.54 0.54 0.07" size="0.11 0.003" material="rotor_mat" contype="0" conaffinity="0"/>
+
+      <!-- Front-Right -->
+      <geom name="arm_fr" type="box" pos="0.48 -0.48 0.05" size="0.08 0.018 0.015" quat="0.9239 0 0 -0.3827" material="arm_mat" mass="0.07"/>
+      <site name="rotor_fr" pos="0.54 -0.54 0.07" size="0.02"/>
+      <geom name="disc_fr" type="cylinder" pos="0.54 -0.54 0.07" size="0.11 0.003" material="rotor_mat" contype="0" conaffinity="0"/>
+
+      <!-- Rear-Left -->
+      <geom name="arm_rl" type="box" pos="-0.48 0.48 0.05" size="0.08 0.018 0.015" quat="0.3827 0 0 0.9239" material="arm_mat" mass="0.07"/>
+      <site name="rotor_rl" pos="-0.54 0.54 0.07" size="0.02"/>
+      <geom name="disc_rl" type="cylinder" pos="-0.54 0.54 0.07" size="0.11 0.003" material="rotor_mat" contype="0" conaffinity="0"/>
+
+      <!-- Rear-Right -->
+      <geom name="arm_rr" type="box" pos="-0.48 -0.48 0.05" size="0.08 0.018 0.015" quat="-0.3827 0 0 0.9239" material="arm_mat" mass="0.07"/>
+      <site name="rotor_rr" pos="-0.54 -0.54 0.07" size="0.02"/>
+      <geom name="disc_rr" type="cylinder" pos="-0.54 -0.54 0.07" size="0.11 0.003" material="rotor_mat" contype="0" conaffinity="0"/>
+
+      <!-- Optional top mount/sensor pod -->
+      <geom name="top_pod" type="cylinder" pos="0 0 0.25" size="0.045 0.025" material="joint_mat" mass="0.1"/>
+    </body>
+  </worldbody>
+
+  <!-- Simple upward force actuators at each rotor site (replace/extend with custom thrust + yaw torque plugin/controller) -->
+  <actuator>
+    <general name="thrust_fl" site="rotor_fl" gear="0 0 1 0 0 0" ctrlrange="0 15"/>
+    <general name="thrust_fr" site="rotor_fr" gear="0 0 1 0 0 0" ctrlrange="0 15"/>
+    <general name="thrust_rl" site="rotor_rl" gear="0 0 1 0 0 0" ctrlrange="0 15"/>
+    <general name="thrust_rr" site="rotor_rr" gear="0 0 1 0 0 0" ctrlrange="0 15"/>
+  </actuator>
+</mujoco>
