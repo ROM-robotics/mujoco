@@ -9,6 +9,16 @@
 လက်ရှိ repo တွင် SITL/HITL bridge implementation မပါသေးသဖြင့်
 အောက်ပါအဆင့်များက integration plan အဖြစ် သတ်မှတ်ပါ။
 
+Python bridge သို့မဟုတ် MuJoCo script ကို run မည်ဆိုပါက repository root
+(`mujoco/`) မှာ အောက်ပါအတိုင်း ROS 2 environment ကိုရှင်းပြီး project
+`.venv` ကို activate လုပ်ပါ။
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+```
+
 ## အခြေခံမူ
 
 PX4 ၏ controller, estimator, mixer, commander, parameter system

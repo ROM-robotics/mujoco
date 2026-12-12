@@ -8,6 +8,16 @@ SITL တွင် PX4 flight stack၊ simulator၊ ground station တို့�
 အဓိကအားဖြင့် PC ကနေ run ပါမယ်။ ရုပ်ပိုင်း flight controller သို့မဟုတ်
 ရုပ်ပိုင်း motor မလိုအပ်ပါ။
 
+Python bridge သို့မဟုတ် MuJoCo script ကို run မည်ဆိုပါက repository root
+(`mujoco/`) မှာ အောက်ပါအတိုင်း ROS 2 environment ကိုရှင်းပြီး project
+`.venv` ကို activate လုပ်ပါ။
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+```
+
 ## အခြေခံစနစ်
 
 ```text

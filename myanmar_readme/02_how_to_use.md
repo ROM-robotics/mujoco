@@ -49,10 +49,14 @@ simulation ကို လုပ်ဆောင်ပါတယ်။
 </mujoco>
 ```
 
-ထို့နောက် terminal ကို `simple.xml` ရှိတဲ့ ဖိုလ်ဒါထဲမှာဖွင့်ပြီး viewer ကို
+`simple.xml` ကို repository root (`mujoco/`) မှာသိမ်းပါ။ ထို့နောက် repo root
+မှ ROS 2 environment ကိုရှင်းပြီး virtual environment ဖွင့်ကာ viewer ကို
 စတင်ပါ။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python -m mujoco.viewer --mjcf=simple.xml
 ```
 
@@ -70,7 +74,7 @@ collision မသက်ရောက်တဲ့ `<site>` များနဲ့ပ
 ## ၃။ Python ဖြင့် simulation လုပ်ခြင်း
 
 MuJoCo Python package ကို import လုပ်ပြီး XML မှ model ဖတ်ပါ။ အောက်ပါ code ကို
-`run_simulation.py` အဖြစ်သိမ်းပြီး `simple.xml` နဲ့တူညီတဲ့ ဖိုလ်ဒါကနေ run ပါ။
+`run_simulation.py` အဖြစ် repository root မှာသိမ်းပါ။
 
 ```python
 import mujoco
@@ -86,6 +90,9 @@ print("Ball position:", data.body("ball").xpos.copy())
 ```
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python run_simulation.py
 ```
 
@@ -103,7 +110,8 @@ simulation ကို ရှေ့တိုးစေပါတယ်။ `data.body
 ## ၄။ Python code မှတစ်ဆင့် Viewer နဲ့အတူ run ခြင်း
 
 Simulation လည်ပတ်နေစဉ် viewer ထဲမှာ အခြေအနေကို တိုက်ရိုက်ကြည့်လိုပါက
-အောက်ပါပုံစံကို အသုံးပြုနိုင်ပါတယ်။ `view_simulation.py` အဖြစ်သိမ်းပြီး run ပါ။
+အောက်ပါပုံစံကို အသုံးပြုနိုင်ပါတယ်။ `view_simulation.py` အဖြစ် repository
+root မှာသိမ်းပြီး run ပါ။
 
 ```python
 import time
@@ -122,6 +130,9 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 ```
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python view_simulation.py
 ```
 

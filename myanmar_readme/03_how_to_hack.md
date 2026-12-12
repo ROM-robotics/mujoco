@@ -28,8 +28,9 @@
 
 ### 2. Y ဦးတည်ချက်ကို force ပေး၍ ထိန်းချုပ်ရန်
 
-အောက်ပါ code ကို `move_ball_y.py` အဖြစ်သိမ်းပါ။ `simple.xml` နဲ့တူတဲ့
-ဖိုလ်ဒါထဲကနေ run ပါ။ Target က စတင်နေရာကနေ world Y အတိုင်း `+1 m` ဖြစ်ပါတယ်။
+အောက်ပါ code ကို repository root (`mujoco/`) မှာ `move_ball_y.py` အဖြစ်
+သိမ်းပါ။ `simple.xml` ကိုလည်း repository root မှာထားပါ။ Target က စတင်နေရာကနေ
+world Y အတိုင်း `+1 m` ဖြစ်ပါတယ်။
 
 ```python
 import time
@@ -74,6 +75,9 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 ```
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python move_ball_y.py
 ```
 

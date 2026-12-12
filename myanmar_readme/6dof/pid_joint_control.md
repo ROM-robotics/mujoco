@@ -9,13 +9,10 @@ slider မှဖတ်ခြင်း၊ PID torque တွက်ခြင်း�
 Repository အမြစ် (`mujoco/`) မှ —
 
 ```bash
-myanmar_readme/.venv/bin/python myanmar_readme/6dof/pid_joint_control.py
-```
-
-Terminal က `myanmar_readme/6dof/` ထဲမှာရှိပါက —
-
-```bash
-../.venv/bin/python pid_joint_control.py
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+python myanmar_readme/6dof/pid_joint_control.py
 ```
 
 Robot viewer နဲ့ **6-DOF Joint Target Control** window နှစ်ခု ပွင့်လာပါမယ်။

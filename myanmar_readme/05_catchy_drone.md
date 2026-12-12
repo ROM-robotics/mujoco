@@ -33,12 +33,9 @@ Simulation ကို [box_frame_catchy_drone.py](./drone/box_frame_catchy_drone.
 Repository root မှ:
 
 ```bash
-myanmar_readme/.venv/bin/python myanmar_readme/drone/box_frame_catchy_drone.py
-```
-
-ကိုယ်ပိုင် virtual environment သုံးပါက:
-
-```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py
 ```
 
@@ -49,7 +46,10 @@ Viewer ကိုပိတ်ပြီး simulation ပြီးဆုံးခ�
 Viewer မလိုဘဲ အချိန်နှင့်အတောအတွင်း simulation စစ်ဆေးလိုပါက:
 
 ```bash
-myanmar_readme/.venv/bin/python \
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+python \
   myanmar_readme/drone/box_frame_catchy_drone.py \
   --headless --seconds 20
 ```

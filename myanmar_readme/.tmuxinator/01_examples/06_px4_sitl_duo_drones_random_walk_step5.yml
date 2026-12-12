@@ -1,0 +1,48 @@
+# Start with:
+#   tmuxinator start -p outputs/step5_full_suite/tmuxinator/06_px4_sitl_duo_drones_random_walk_step5.yml
+# Stop with:
+#   tmux kill-session -t "B Y N T E C H"
+name: B Y N T E C H
+root: ~/
+
+pre_window: export PS1=" \[$(tput sgr0)\]\[$(tput bold)\]\[\033[38;5;45m\]>>>\[$(tput sgr0)\] \[$(tput sgr0)\]"
+
+startup_window: DetectorAlgorithm
+
+windows:
+  - Drone1Runner:
+      root: ~/
+      panes:
+        - clear; cd ~/Desktop/PX4-Autopilot; HEADLESS=1 PX4_SYS_AUTOSTART=4001 PX4_GZ_WORLD=lawn PX4_SIM_MODEL=gz_x500_mono_cam ./build/px4_sitl_default/bin/px4 -i 1
+  - Drone2Follower:
+      root: ~/
+      panes:
+        - clear; cd ~/Desktop/PX4-Autopilot; HEADLESS=1 sleep 8; PX4_GZ_STANDALONE=1 PX4_GZ_WORLD=lawn PX4_SYS_AUTOSTART=4002 PX4_GZ_MODEL_POSE="-1,0,0,0,0,0" PX4_SIM_MODEL=gz_x500_mono_cam ./build/px4_sitl_default/bin/px4 -i 2
+  - QGC:
+      root: ~/
+      panes:
+        - clear; sleep 10; if [ "${RUNS_IN_DOCKER:-}" = true ]; then /opt/qgroundcontrol/QGroundControl.AppImage; else ~/Desktop/cherry_thin/QGroundControl.AppImage; fi
+  - PX4Bridge:
+      root: ~/
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; MicroXRCEAgent udp4 -p 8888
+  - GzBridge:
+      root: ~/
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; sleep 12; ros2 run ros_gz_image image_bridge /world/lawn/model/x500_mono_cam_2/link/camera_link/sensor/camera/image --ros-args -r /world/lawn/model/x500_mono_cam_2/link/camera_link/sensor/camera/image:=/px4_2/camera/image
+  - RunnerMode:
+      root: ~/
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; sleep 25; ros2 launch ct_runner target_sim.launch.py motion_mode:=random_walk
+  - DetectorAlgorithm:
+      root: ~/
+      layout: even-horizontal
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; sleep 18; ros2 run ct_detector ct_detector
+        - clear; source /opt/ros/humble/setup.bash; sleep 20; ros2 launch ct_follower_rl vision_png.launch.py csv_file_name:=step_5_runner_random_walk
+  - Viz:
+      root: ~/
+      layout: even-horizontal
+      panes:
+        - clear; source /opt/ros/humble/setup.bash; sleep 20; ros2 launch ct_visualizer visualizer.launch.py use_plotjuggler:=false
+        - clear; source /opt/ros/humble/setup.bash; sleep 20; ros2 launch ct_visualizer visualizer_top_down_view.launch.py use_plotjuggler:=false

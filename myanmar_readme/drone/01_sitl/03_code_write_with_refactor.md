@@ -1632,6 +1632,9 @@ PX4 HIL_ACTUATOR_CONTROLS
 ## PX4 launch
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh \
   --seconds 20
 ```
@@ -1639,6 +1642,9 @@ myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh \
 Fast/no-real-time smoke test:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh \
   --seconds 8 \
   --no-real-time

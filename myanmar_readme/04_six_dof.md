@@ -24,15 +24,10 @@ Terminal ကို repository အမြစ်ဖိုလ်ဒါ (`mujoco/`) �
 viewer ကို အောက်ပါ command ဖြင့် run ပါ။
 
 ```bash
-myanmar_readme/.venv/bin/python myanmar_readme/6dof/pid_joint_control.py
-```
-
-ကိုယ်ပိုင် Python environment ကို အသုံးပြုနေပါက `python` ကို အဲဒီ environment
-ထဲက Python executable ဖြင့် အစားထိုးပါ။
-Terminal လက်ရှိ directory က `myanmar_readme/6dof/` ဖြစ်နေပါက အောက်ပါ command ကို run ပါ။
-
-```bash
-../.venv/bin/python pid_joint_control.py
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+python myanmar_readme/6dof/pid_joint_control.py
 ```
 
 Viewer တွင် simulation ကို စတင်/ရပ်နိုင်ပြီး model ကို လှည့်ကြည့်၊ zoom လုပ်နိုင်ပါတယ်။

@@ -4,6 +4,9 @@
 သီးသန့်တပ်ဆင်ပြီး MuJoCo **4.1.0** ကို အသုံးပြုပုံကို ဖော်ပြထားပါတယ်။
 MuJoCo Python package ထဲမှာ MuJoCo library ပါဝင်တဲ့အတွက် library ကို
 သီးခြား download လုပ်စရာမလိုပါ။
+အောက်ပါ command များကို repository root (`mujoco/`) မှ run ပါ။ Python script
+run မလုပ်မီ ROS 2 environment ကိုရှင်းပြီး `myanmar_readme/.venv` ကို activate
+လုပ်ပါ။
 
 ## Ubuntu system Python ကို မပြောင်းပါနှင့်
 
@@ -23,6 +26,7 @@ application များကို system Python ထဲမှာ တိုက်�
 environment ထဲတွင် ထည့်သွင်းပေးသည့် tool ဖြစ်ပါတယ်။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 sudo apt update
 sudo apt install pipx
 pipx ensurepath
@@ -32,6 +36,7 @@ pipx ensurepath
 `uv` ကို သီးသန့်တပ်ဆင်ပြီး Python 3.11 ကို ရယူပါ။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
 pipx install uv
 uv python install 3.11
 ```
@@ -40,8 +45,10 @@ MuJoCo project ဖိုလ်ဒါထဲမှာ Python 3.11 သုံးမ�
 ဖန်တီးပြီး ဖွင့်ပါ။
 
 ```bash
-uv venv --python 3.11 .venv
-source .venv/bin/activate
+cd "$(git rev-parse --show-toplevel)"
+uv venv --python 3.11 myanmar_readme/.venv
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 ```
 
 ဖွင့်ပြီးပါက terminal prompt ရှေ့မှာ `(.venv)` ကို တွေ့ရတတ်ပါတယ်။
@@ -53,6 +60,9 @@ Virtual environment ဖွင့်ထားစဉ် MuJoCo ဗားရှင�
 တပ်ဆင်ပါ။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 uv pip install "mujoco==4.1.0"
 ```
 
@@ -62,6 +72,9 @@ uv pip install "mujoco==4.1.0"
 ကို အသုံးပြုနေကြောင်း စစ်ဆေးပေးပါတယ်။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python --version
 python -c "import sys, mujoco; print(sys.executable); print(mujoco.__version__)"
 ```
@@ -72,7 +85,9 @@ python -c "import sys, mujoco; print(sys.executable); print(mujoco.__version__)"
 environment ကို ပြန်ဖွင့်ပါ။
 
 ```bash
-source .venv/bin/activate
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 ```
 
 အသုံးပြုပြီး environment မှထွက်ရန် `deactivate` ကို run ပါ။
@@ -81,7 +96,8 @@ source .venv/bin/activate
 
 - **Python version က 3.10 ဖြစ်နေဆဲ:** Virtual environment ကို ဖွင့်ထား
   ကြောင်းစစ်ပြီး `python --version` နဲ့ စစ်ပါ။ Environment မဖွင့်ရသေးပါက
-  `source .venv/bin/activate` ကို run ပါ။
+  ROS 2 environment ကိုရှင်းပြီး `source myanmar_readme/.venv/bin/activate`
+  ကို run ပါ။
 - **`No module named 'mujoco'`:** `.venv` ကို ဖွင့်ထားကြောင်း စစ်ပြီး
   `uv pip install "mujoco==4.1.0"` ကို ထပ် run ပါ။
 - **MuJoCo version မတူခြင်း:** `uv pip show mujoco` နဲ့စစ်ပြီး

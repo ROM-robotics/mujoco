@@ -1,6 +1,6 @@
 # SITL လုပ်ဆောင်နည်း
 
-ဒီစာတမ်းမှာ [box_frame_catchy_drone.xml](./box_frame_catchy_drone.xml)
+ဒီစာတမ်းမှာ [box_frame_catchy_drone.xml](./scripts/box_frame_catchy_drone.xml)
 ကို MuJoCo တွင် runပုံ၊ SITL architecture ထဲသို့ ထည့်သွင်းမည့်အဆင့်နှင့်
 ပြင်ဆင်ရမည့်အချက်များကို ရှင်းပြထားသည်။
 
@@ -14,6 +14,8 @@ Terminal ကို `mujoco/` repository root တွင်ဖွင့်ပြ�
 စစ်ဆေးပါ။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
 source myanmar_readme/.venv/bin/activate
 python --version
 python -c "import mujoco; print(mujoco.__version__)"
@@ -23,6 +25,9 @@ Project Python dependencies ကို [requirments.txt](../../requirments.txt) �
 `uv` ကိုစတင်အသုံးပြုမည့် environment များအတွက်:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 uv pip install --python myanmar_readme/.venv/bin/python \
   -r myanmar_readme/requirments.txt
 ```
@@ -30,6 +35,9 @@ uv pip install --python myanmar_readme/.venv/bin/python \
 မူလ `pip`-enabled environment အတွက်လည်း:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python -m pip install -r myanmar_readme/requirments.txt
 ```
 
@@ -43,10 +51,13 @@ package သို့မဟုတ် PX4 SITL binary ကို သင့်လျ
 ထုတ်နိုင်သည်။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python - <<'PY'
 import mujoco
 
-xml_path = "myanmar_readme/drone/01_sitl/box_frame_catchy_drone.xml"
+xml_path = "myanmar_readme/drone/01_sitl/scripts/box_frame_catchy_drone.xml"
 model = mujoco.MjModel.from_xml_path(xml_path)
 data = mujoco.MjData(model)
 
@@ -85,7 +96,7 @@ import mujoco
 import mujoco.viewer
 
 
-MODEL_PATH = Path(__file__).with_name("box_frame_catchy_drone.xml")
+MODEL_PATH = Path("myanmar_readme/drone/01_sitl/scripts/box_frame_catchy_drone.xml")
 
 model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
 data = mujoco.MjData(model)
@@ -100,6 +111,9 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 Run command-
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/01_sitl/view_model.py
 ```
 
@@ -114,18 +128,46 @@ orientation၊ frame size များကို viewer ထဲတွင် စစ
 `xfrc_applied` ဖြင့် position/attitude control လုပ်သည်။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py
 ```
 
-Headless mode-
+ဒီ command က viewer window ဖွင့်ပြီး user ပိတ်တဲ့အထိ simulation ကို run ပါတယ်။
+Viewer မလိုဘဲ terminal ကနေ အချိန်ကန့်သတ်ပြီး စမ်းလိုပါက အောက်ပါ headless
+command ကို သီးခြား run ပါ။ `--seconds 20` ကြောင့် simulation က ၂၀ စက္ကန့်နောက်
+ရပ်ပြီး window မဖွင့်ပါ။ ဒီ command နှစ်ခုက ရွေးချယ်စရာနှစ်မျိုးဖြစ်လို့
+တစ်ခါတည်းဆက်တိုက် run ဖို့ မဟုတ်ပါ။
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py \
   --headless --seconds 20
 ```
 
 ဒါဟာ PX4 SITL မဟုတ်ဘဲ drone model ပြင်ဆင်မှုကို စစ်ဆေးရန်
 standalone controller အဆင့်ဖြစ်သည်။
+
+## tmuxinator ဖြင့် Catchy Drone တစ်ခုတည်း စတင်ရန်
+
+PX4 သို့မဟုတ် အခြား drone များမပါဘဲ Catchy Drone viewer တစ်ခုတည်းကို
+tmuxinator ဖြင့် စတင်နိုင်သည်။ အောက်ပါ command များကို repository root မှ run ပါ။
+
+စတင်ရန်:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+tmuxinator start -p myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml
+```
+
+ရပ်ရန်:
+
+```bash
+tmux kill-session -t "catchy_only"
+```
 
 ## 3.1 box-frame script မှ PX4 SITL mode
 
@@ -137,6 +179,9 @@ PX4 actuator controls ကို MuJoCo actuator အဖြစ်သုံးသ�
 All-in-one PX4 1.17 MuJoCo bridge runner:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh \
   --seconds 20
 ```
@@ -145,6 +190,9 @@ Runner အားမသုံးဘဲ သီးခြား PX4 1.17 process က
 စတင်ပြီးနောက် box-frame script ကို SITL mode တွင် run:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py \
   --sitl \
   --headless \
@@ -154,12 +202,18 @@ python myanmar_readme/drone/box_frame_catchy_drone.py \
 Interactive SITL viewer:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py --sitl
 ```
 
 Fast SITL smoke test:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py \
   --sitl \
   --headless \
@@ -170,6 +224,9 @@ python myanmar_readme/drone/box_frame_catchy_drone.py \
 GPS origin ပြောင်းလျှင်:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py \
   --sitl \
   --headless \
@@ -261,15 +318,33 @@ physics ကို stop လုပ်ပြီး actuator အားလုံး�
 
 ## 8. အမြန် command မှတ်စု
 
+အောက်ပါ command များကို တစ်ခုချင်း run ပါ။ Viewer mode နဲ့ headless mode က
+အစားထိုးရွေးချယ်စရာများဖြစ်ပါတယ်။
+
 ```bash
-# XML model compile and inspect
-python -c 'import mujoco; m=mujoco.MjModel.from_xml_path("myanmar_readme/drone/01_sitl/box_frame_catchy_drone.xml"); print(m.nbody, m.ngeom, m.nu)'
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+python -c 'import mujoco; m=mujoco.MjModel.from_xml_path("myanmar_readme/drone/01_sitl/scripts/box_frame_catchy_drone.xml"); print(m.nbody, m.ngeom, m.nu)'
+```
 
-# Standalone feedback controller
+XML ကိုစစ်ဆေးပြီးနောက် viewer ဖြင့်ကြည့်လိုပါက ဒီ command ကို သီးခြား run ပါ။
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
 python myanmar_readme/drone/box_frame_catchy_drone.py
+```
 
-# Standalone headless controller
-python myanmar_readme/drone/box_frame_catchy_drone.py --headless --seconds 20
+Viewer မလိုဘဲ headless စမ်းသပ်လိုပါက အပေါ်က command အစား ဒီ command ကို run ပါ။
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+unset PYTHONPATH
+source myanmar_readme/.venv/bin/activate
+python myanmar_readme/drone/box_frame_catchy_drone.py \
+  --headless --seconds 20
 ```
 
 SITL integration ကို အောင်မြင်ရန် MuJoCo standalone model
