@@ -1,8 +1,8 @@
 # Start with:
 #   tmuxinator start -p myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml
 # Stop with:
-#   tmux kill-session -t "catchy_only"
-name: catchy_only
+#   tmux kill-session -t "B Y N T E C H"
+name: B Y N T E C H
 root: ~/Desktop/Git/mujoco
 
 pre_window: export PS1=" \[$(tput sgr0)\]\[$(tput bold)\]\[\033[38;5;45m\]>>>\[$(tput sgr0)\] \[$(tput sgr0)\]"
