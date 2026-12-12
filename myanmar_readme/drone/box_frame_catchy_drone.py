@@ -1,5 +1,6 @@
 import argparse
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -8,6 +9,10 @@ import mujoco.viewer
 
 
 MODEL_PATH = Path(__file__).with_name("box_frame_catchy_drone.xml")
+SITL_SCRIPTS_PATH = Path(__file__).resolve().parent / "01_sitl" / "scripts"
+
+if str(SITL_SCRIPTS_PATH) not in sys.path:
+    sys.path.insert(0, str(SITL_SCRIPTS_PATH))
 
 TARGET_POSITION = (0.0, 0.0, 1.8)
 POSITION_GAINS = (1.8, 1.8, 1.2)
@@ -147,6 +152,79 @@ def run_viewer(model: mujoco.MjModel, data: mujoco.MjData) -> None:
                 time.sleep(remaining)
 
 
+def run_sitl_headless(
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    seconds: float,
+    connection: str,
+    latitude: float,
+    longitude: float,
+    altitude: float,
+    real_time_sync: bool,
+) -> None:
+    from sitl_transport import SITLTransport
+
+    transport = SITLTransport(
+        model=model,
+        data=data,
+        connection_string=connection,
+        origin_latitude_deg=latitude,
+        origin_longitude_deg=longitude,
+        origin_altitude_m=altitude,
+    )
+    try:
+        transport.run(
+            seconds=seconds,
+            real_time_sync=real_time_sync,
+        )
+    finally:
+        transport.close()
+
+
+def run_sitl_viewer(
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    connection: str,
+    latitude: float,
+    longitude: float,
+    altitude: float,
+    real_time_sync: bool,
+) -> None:
+    from sitl_transport import SITLTransport
+
+    transport = SITLTransport(
+        model=model,
+        data=data,
+        connection_string=connection,
+        origin_latitude_deg=latitude,
+        origin_longitude_deg=longitude,
+        origin_altitude_m=altitude,
+    )
+    try:
+        with mujoco.viewer.launch_passive(
+            model,
+            data,
+            show_right_ui=False,
+        ) as viewer:
+            next_report_time = 1.0
+            while viewer.is_running():
+                with viewer.lock():
+                    applied = transport.step_once(real_time_sync=real_time_sync)
+                viewer.sync()
+
+                if data.time >= next_report_time:
+                    print(
+                        f"t={data.time:.1f}s "
+                        f"fl={applied['thrust_fl']:.3f} "
+                        f"fr={applied['thrust_fr']:.3f} "
+                        f"rl={applied['thrust_rl']:.3f} "
+                        f"rr={applied['thrust_rr']:.3f}"
+                    )
+                    next_report_time += 1.0
+    finally:
+        transport.close()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Simulate and control the box-frame drone in MuJoCo."
@@ -162,10 +240,67 @@ def main() -> None:
         default=20.0,
         help="headless simulation duration (default: 20 seconds)",
     )
+    parser.add_argument(
+        "--sitl",
+        action="store_true",
+        help="use PX4 SITL actuator commands instead of the built-in controller",
+    )
+    parser.add_argument(
+        "--px4-address",
+        default="tcpin:0.0.0.0:4560",
+        help="PyMAVLink SITL connection string (default: tcpin:0.0.0.0:4560)",
+    )
+    parser.add_argument(
+        "--latitude",
+        type=float,
+        default=16.8661,
+        help="SITL GPS origin latitude (default: 16.8661)",
+    )
+    parser.add_argument(
+        "--longitude",
+        type=float,
+        default=96.1951,
+        help="SITL GPS origin longitude (default: 96.1951)",
+    )
+    parser.add_argument(
+        "--altitude",
+        type=float,
+        default=50.0,
+        help="SITL GPS origin altitude in metres (default: 50)",
+    )
+    parser.add_argument(
+        "--no-real-time",
+        action="store_true",
+        help="in SITL mode, run as fast as possible",
+    )
     args = parser.parse_args()
 
     model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
     data = mujoco.MjData(model)
+
+    if args.sitl:
+        if args.headless:
+            run_sitl_headless(
+                model=model,
+                data=data,
+                seconds=args.seconds,
+                connection=args.px4_address,
+                latitude=args.latitude,
+                longitude=args.longitude,
+                altitude=args.altitude,
+                real_time_sync=not args.no_real_time,
+            )
+        else:
+            run_sitl_viewer(
+                model=model,
+                data=data,
+                connection=args.px4_address,
+                latitude=args.latitude,
+                longitude=args.longitude,
+                altitude=args.altitude,
+                real_time_sync=not args.no_real_time,
+            )
+        return
 
     if args.headless:
         steps = max(1, round(args.seconds / model.opt.timestep))

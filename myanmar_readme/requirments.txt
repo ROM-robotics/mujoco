@@ -1,0 +1,14 @@
+# Myanmar MuJoCo/PX4 SITL Python dependencies
+# Python: 3.11
+#
+# Install:
+#   uv pip install --python myanmar_readme/.venv/bin/python \
+#     -r myanmar_readme/requirments.txt
+
+mujoco==4.1.0
+numpy==2.4.6
+pymavlink==2.4.50
+
+# PyMAVLink runtime dependencies pinned for reproducible SITL installation.
+lxml==6.2.1
+fastcrc==0.5.0

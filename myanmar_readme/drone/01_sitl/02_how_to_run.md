@@ -19,6 +19,20 @@ python --version
 python -c "import mujoco; print(mujoco.__version__)"
 ```
 
+Project Python dependencies ကို [requirments.txt](../../requirments.txt) မှ install လုပ်နိုင်သည်။
+`uv` ကိုစတင်အသုံးပြုမည့် environment များအတွက်:
+
+```bash
+uv pip install --python myanmar_readme/.venv/bin/python \
+  -r myanmar_readme/requirments.txt
+```
+
+မူလ `pip`-enabled environment အတွက်လည်း:
+
+```bash
+python -m pip install -r myanmar_readme/requirments.txt
+```
+
 ပရောဂျက် environment မှာ Python 3.11 နှင့် MuJoCo 4.1.0 ဖြစ်ရမည်။
 PX4 1.17 bridge ကို နောက်ဆုံးထည့်မည်ဆိုပါက ထပ်မံလိုအပ်သော Python
 package သို့မဟုတ် PX4 SITL binary ကို သင့်လျော်အောင်တပ်ဆင်ရမည်။
@@ -112,6 +126,57 @@ python myanmar_readme/drone/box_frame_catchy_drone.py \
 
 ဒါဟာ PX4 SITL မဟုတ်ဘဲ drone model ပြင်ဆင်မှုကို စစ်ဆေးရန်
 standalone controller အဆင့်ဖြစ်သည်။
+
+## 3.1 box-frame script မှ PX4 SITL mode
+
+လက်ရှိ box-frame script ကို standalone controller မဖယ်ဘဲ
+`--sitl` option ဖြင့် PX4 1.17 SITL bridge mode သို့ရောက်နိုင်သည်။
+SITL mode တွင် built-in feedback controller ကို အသုံးမပြုဘဲ
+PX4 actuator controls ကို MuJoCo actuator အဖြစ်သုံးသည်။
+
+All-in-one PX4 1.17 MuJoCo bridge runner:
+
+```bash
+myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh \
+  --seconds 20
+```
+
+Runner အားမသုံးဘဲ သီးခြား PX4 1.17 process ကို port 4560 တွင်
+စတင်ပြီးနောက် box-frame script ကို SITL mode တွင် run:
+
+```bash
+python myanmar_readme/drone/box_frame_catchy_drone.py \
+  --sitl \
+  --headless \
+  --seconds 20
+```
+
+Interactive SITL viewer:
+
+```bash
+python myanmar_readme/drone/box_frame_catchy_drone.py --sitl
+```
+
+Fast SITL smoke test:
+
+```bash
+python myanmar_readme/drone/box_frame_catchy_drone.py \
+  --sitl \
+  --headless \
+  --no-real-time \
+  --seconds 8
+```
+
+GPS origin ပြောင်းလျှင်:
+
+```bash
+python myanmar_readme/drone/box_frame_catchy_drone.py \
+  --sitl \
+  --headless \
+  --latitude 16.8661 \
+  --longitude 96.1951 \
+  --altitude 50
+```
 
 ## 4. SITL bridge ရေးမည့်အဆင့်
 
