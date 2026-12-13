@@ -48,3 +48,5 @@ MUJOCO_LOG.TXT
 wasm/**/dist/
 **/node_modules/
 
+# rom add
+output_*
