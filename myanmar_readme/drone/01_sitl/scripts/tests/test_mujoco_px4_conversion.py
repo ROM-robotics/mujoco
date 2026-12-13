@@ -6,8 +6,11 @@ import mujoco
 import numpy as np
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+DRONE_DIR = SCRIPTS_DIR.parents[1]
 sys.path.insert(0, str(SCRIPTS_DIR))
+sys.path.insert(0, str(DRONE_DIR))
 
+from box_frame_catchy_drone import update_rotor_visuals
 from mujoco_px4_conversion import (
     apply_px4_normalized_actuator_outputs,
     build_px4_hil_sensor_payload,
@@ -39,9 +42,20 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
 
     def test_initial_state(self):
         state = read_drone_state(self.model, self.data)
-        np.testing.assert_allclose(state.position_enu_m, (0.0, 0.0, 1.2))
-        np.testing.assert_allclose(state.position_ned_m, (0.0, 0.0, -1.2))
+        np.testing.assert_allclose(state.position_enu_m, (0.0, 0.0, 0.23))
+        np.testing.assert_allclose(state.position_ned_m, (0.0, 0.0, -0.23))
         self.assertEqual(state.timestamp_usec, 0)
+
+    def test_disarmed_drone_settles_on_ground(self):
+        data = mujoco.MjData(self.model)
+        joint_id = self.model.joint("root_free").id
+        qpos_address = int(self.model.jnt_qposadr[joint_id])
+
+        for _ in range(1000):
+            mujoco.mj_step(self.model, data)
+
+        self.assertAlmostEqual(float(data.qpos[qpos_address + 2]), 0.222, places=2)
+        self.assertGreater(data.ncon, 0)
 
     def test_disarmed_output_is_zero(self):
         outputs = {
@@ -96,19 +110,23 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
         )
         self.assertAlmostEqual(payload.latitude_deg, 16.8661)
         self.assertAlmostEqual(payload.longitude_deg, 96.1951)
-        self.assertAlmostEqual(payload.altitude_msl_m, 50.0 - (-1.2))
+        self.assertAlmostEqual(payload.altitude_msl_m, 50.0 - (-0.23))
 
     def test_barometer_and_magnetometer_payloads(self):
         barometer = read_px4_barometer_payload(self.model, self.data)
         magnetometer = read_px4_magnetometer_payload(self.model, self.data)
         self.assertGreater(barometer.pressure_pa, 0.0)
-        self.assertAlmostEqual(barometer.altitude_m, 1.2)
-        self.assertEqual(magnetometer.magnetic_field_frd_tesla.shape, (3,))
+        self.assertAlmostEqual(barometer.altitude_m, 0.23)
+        np.testing.assert_allclose(
+            magnetometer.magnetic_field_frd_tesla,
+            (40.9e-6, 0.0, 17.2e-6),
+            atol=1e-8,
+        )
 
     def test_combined_hil_sensor_payload(self):
         payload = build_px4_hil_sensor_payload(self.model, self.data)
         self.assertEqual(payload.time_usec, 0)
-        np.testing.assert_allclose(payload.position_ned_m, (0.0, 0.0, -1.2))
+        np.testing.assert_allclose(payload.position_ned_m, (0.0, 0.0, -0.23))
         self.assertEqual(payload.attitude_quaternion_ned_frd_wxyz.shape, (4,))
 
     def test_parse_and_disarm_hil_actuator_payload(self):
@@ -127,6 +145,52 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
             armed=False,
         )
         self.assertTrue(all(value == 0.0 for value in applied.values()))
+
+    def test_px4_rotor_order_maps_to_model_positions(self):
+        payload = parse_px4_hil_actuator_payload(
+            time_usec=2000,
+            controls=(0.1, 0.2, 0.3, 0.4),
+        )
+        applied = apply_px4_normalized_actuator_outputs(
+            self.model,
+            self.data,
+            payload.normalized_outputs,
+            armed=True,
+        )
+        self.assertEqual(applied["thrust_fr"], 1.5)
+        self.assertEqual(applied["thrust_rl"], 3.0)
+        self.assertEqual(applied["thrust_fl"], 4.5)
+        self.assertEqual(applied["thrust_rr"], 6.0)
+
+    def test_propeller_visuals_rotate_only_with_motor_output(self):
+        model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+        phase = {
+            "thrust_fl": 0.0,
+            "thrust_fr": 0.0,
+            "thrust_rl": 0.0,
+            "thrust_rr": 0.0,
+        }
+        geom_ids = {
+            name: model.geom(name.replace("thrust_", "disc_")).id
+            for name in phase
+        }
+        initial_quaternions = {
+            name: model.geom_quat[geom_id].copy()
+            for name, geom_id in geom_ids.items()
+        }
+
+        update_rotor_visuals(model, {name: 0.0 for name in phase}, phase)
+        np.testing.assert_allclose(
+            [phase[name] for name in phase],
+            (0.0, 0.0, 0.0, 0.0),
+        )
+
+        update_rotor_visuals(model, {name: 7.5 for name in phase}, phase)
+        self.assertTrue(all(value != 0.0 for value in phase.values()))
+        for name, geom_id in geom_ids.items():
+            self.assertFalse(
+                np.allclose(model.geom_quat[geom_id], initial_quaternions[name])
+            )
 
 
 if __name__ == "__main__":

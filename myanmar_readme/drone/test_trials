@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Start the Catchy Drone tmuxinator session repeatedly and verify it stays alive.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
+CALLER_DIR="$PWD"
+cd "$REPO_ROOT"
+
+TRIALS="${1:-1}"
+TIMEOUT="${2:-120}"
+if [[ ! "$TRIALS" =~ ^[1-9][0-9]*$ || ! "$TIMEOUT" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Usage: bash myanmar_readme/drone/test_trials [TRIALS] [TIMEOUT_SEC]" >&2
+  echo "TRIALS and TIMEOUT_SEC must be positive integers." >&2
+  exit 2
+fi
+
+CONFIG="$REPO_ROOT/myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml"
+VENV_ACTIVATE="$REPO_ROOT/myanmar_readme/.venv/bin/activate"
+if [[ ! -f "$CONFIG" ]]; then
+  echo "ERROR: tmuxinator config not found: $CONFIG" >&2
+  exit 1
+fi
+if [[ ! -f "$VENV_ACTIVATE" ]]; then
+  echo "ERROR: Python virtual environment not found: $VENV_ACTIVATE" >&2
+  exit 1
+fi
+for command_name in tmux tmuxinator; do
+  if ! command -v "$command_name" >/dev/null 2>&1; then
+    echo "ERROR: required command not found: $command_name" >&2
+    exit 1
+  fi
+done
+
+unset PYTHONPATH
+# shellcheck source=/dev/null
+source "$VENV_ACTIVATE"
+
+SESSION="$(awk -F': *' '/^name:/ {print $2; exit}' "$CONFIG")"
+if [[ -z "$SESSION" ]]; then
+  echo "ERROR: could not read tmuxinator session name from $CONFIG" >&2
+  exit 1
+fi
+
+LOG_FILE="$CALLER_DIR/output_$(date +%Y%m%d_%H%M%S).txt"
+exec > >(tee -i "$LOG_FILE") 2>&1
+echo "Log file: $LOG_FILE"
+echo "Config: $CONFIG"
+echo "Repository: $REPO_ROOT"
+echo "Running $TRIALS trial(s), each for up to $TIMEOUT seconds."
+
+session_started=0
+cleanup_session() {
+  if ((session_started)); then
+    tmux kill-session -t "$SESSION" 2>/dev/null || true
+    session_started=0
+  fi
+}
+trap cleanup_session EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+for ((i = 1; i <= TRIALS; i++)); do
+  if tmux has-session -t "$SESSION" 2>/dev/null; then
+    echo "ERROR: tmux session '$SESSION' already exists; stop it before running trials." >&2
+    exit 1
+  fi
+
+  echo "=== Trial $i/$TRIALS: starting '$SESSION' ==="
+  session_started=1
+  tmuxinator start -p "$CONFIG" --no-attach
+  if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+    session_started=0
+    echo "ERROR: tmux session '$SESSION' was not created." >&2
+    exit 1
+  fi
+
+  start=$SECONDS
+  while ((SECONDS - start < TIMEOUT)); do
+    if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+      session_started=0
+      echo "ERROR: tmux session '$SESSION' ended during trial $i." >&2
+      exit 1
+    fi
+    sleep 1
+  done
+
+  echo "Trial $i/$TRIALS: session remained active for ${TIMEOUT}s."
+  cleanup_session
+done
+
+echo "All $TRIALS trial(s) completed successfully."

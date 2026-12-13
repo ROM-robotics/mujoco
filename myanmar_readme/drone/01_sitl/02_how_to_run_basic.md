@@ -166,7 +166,7 @@ tmuxinator start -p myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml
 ရပ်ရန်:
 
 ```bash
-tmux kill-session -t "catchy_only"
+tmux kill-session -t "B Y N T E C H"
 ```
 
 ## 3.1 box-frame script မှ PX4 SITL mode

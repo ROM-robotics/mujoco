@@ -110,7 +110,7 @@ class SITLTransport:
         del mavlink_source_component
         acceleration = payload.accelerometer_frd_mps2
         gyro = payload.gyroscope_frd_radps
-        magnetic = payload.magnetometer_frd_tesla
+        magnetic = np.asarray(payload.magnetometer_frd_tesla) * 1e4
 
         self.connection.mav.hil_sensor_send(
             time_usec=payload.time_usec,
@@ -123,7 +123,7 @@ class SITLTransport:
             xmag=float(magnetic[0]),
             ymag=float(magnetic[1]),
             zmag=float(magnetic[2]),
-            abs_pressure=float(payload.barometer_pressure_pa),
+            abs_pressure=float(payload.barometer_pressure_pa) / 100.0,
             diff_pressure=0.0,
             pressure_alt=float(payload.barometer_altitude_m),
             temperature=25.0,
@@ -138,8 +138,8 @@ class SITLTransport:
             lat=int(payload.latitude_deg * 1e7),
             lon=int(payload.longitude_deg * 1e7),
             alt=int(payload.altitude_msl_m * 1000.0),
-            eph=100,
-            epv=100,
+            eph=20,
+            epv=20,
             vel=clamp_uint16(np.linalg.norm(payload.velocity_ned_mps) * 100.0),
             vn=clamp_int16(velocity_north * 100.0),
             ve=clamp_int16(velocity_east * 100.0),

@@ -19,6 +19,12 @@ POSITION_GAINS = (1.8, 1.8, 1.2)
 VELOCITY_GAINS = (1.8, 1.8, 6.5)
 ATTITUDE_GAINS = (16.0, 16.0)
 ANGULAR_VELOCITY_GAINS = (3.0, 3.0)
+ROTOR_SPIN_DIRECTIONS = {
+    "thrust_fl": 1.0,
+    "thrust_fr": -1.0,
+    "thrust_rl": -1.0,
+    "thrust_rr": 1.0,
+}
 
 
 def clamp(value: float, lower: float, upper: float) -> float:
@@ -201,6 +207,12 @@ def run_sitl_viewer(
         origin_altitude_m=altitude,
     )
     try:
+        rotor_phase = {
+            "thrust_fl": 0.0,
+            "thrust_fr": 0.0,
+            "thrust_rl": 0.0,
+            "thrust_rr": 0.0,
+        }
         with mujoco.viewer.launch_passive(
             model,
             data,
@@ -210,6 +222,8 @@ def run_sitl_viewer(
             while viewer.is_running():
                 with viewer.lock():
                     applied = transport.step_once(real_time_sync=real_time_sync)
+                    update_rotor_visuals(model, applied, rotor_phase)
+                    mujoco.mj_forward(model, data)
                 viewer.sync()
 
                 if data.time >= next_report_time:
@@ -223,6 +237,30 @@ def run_sitl_viewer(
                     next_report_time += 1.0
     finally:
         transport.close()
+
+
+def update_rotor_visuals(
+    model: mujoco.MjModel,
+    applied: dict[str, float],
+    rotor_phase: dict[str, float],
+) -> None:
+    for name, direction in ROTOR_SPIN_DIRECTIONS.items():
+        actuator_id = model.actuator(name).id
+        max_thrust = float(model.actuator_ctrlrange[actuator_id, 1])
+        output = applied[name] / max_thrust if max_thrust > 0 else 0.0
+        rotor_phase[name] = (
+            rotor_phase[name]
+            + direction * 2.0 * math.pi * 100.0 * output
+            * float(model.opt.timestep)
+        ) % (2.0 * math.pi)
+        geom_id = model.geom(name.replace("thrust_", "disc_")).id
+        half_angle = rotor_phase[name] * 0.5
+        model.geom_quat[geom_id] = (
+            math.cos(half_angle),
+            0.0,
+            0.0,
+            math.sin(half_angle),
+        )
 
 
 def main() -> None:

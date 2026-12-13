@@ -35,11 +35,12 @@ except ImportError:
 
 
 ROTOR_ACTUATOR_NAMES = (
-    "thrust_fl",
     "thrust_fr",
     "thrust_rl",
+    "thrust_fl",
     "thrust_rr",
 )
+DEFAULT_MAGNETIC_FIELD_NED_TESLA = (40.9e-6, 0.0, 17.2e-6)
 
 
 @dataclass(frozen=True)
@@ -297,11 +298,7 @@ def read_px4_barometer_payload(
 def read_px4_magnetometer_payload(
     model: mujoco.MjModel,
     data: mujoco.MjData,
-    magnetic_field_ned_tesla: Iterable[float] = (
-        22.0e-6,
-        0.0,
-        -43.0e-6,
-    ),
+    magnetic_field_ned_tesla: Iterable[float] = DEFAULT_MAGNETIC_FIELD_NED_TESLA,
 ) -> PX4MagnetometerPayload:
     """Rotate a configurable Earth magnetic field into PX4-FRD body axes."""
     quaternion = read_world_quaternion_wxyz(model, data)
@@ -324,11 +321,7 @@ def build_px4_hil_sensor_payload(
     origin_longitude_deg: float = 0.0,
     origin_altitude_m: float = 0.0,
     sea_level_pressure_pa: float = 101325.0,
-    magnetic_field_ned_tesla: Iterable[float] = (
-        22.0e-6,
-        0.0,
-        -43.0e-6,
-    ),
+    magnetic_field_ned_tesla: Iterable[float] = DEFAULT_MAGNETIC_FIELD_NED_TESLA,
 ) -> PX4HILSensorPayload:
     """Build all transport-neutral HIL sensor fields from MuJoCo state."""
     state = read_drone_state(model, data)

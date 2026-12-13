@@ -1,8 +1,12 @@
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+
+import mujoco
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+MODEL_PATH = SCRIPTS_DIR.parents[1] / "box_frame_catchy_drone.xml"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from sitl_transport import SITLTransport
@@ -49,7 +53,7 @@ class SITLTransportTests(unittest.TestCase):
             time_usec = 2000
             accelerometer_frd_mps2 = (1.0, 2.0, 9.81)
             gyroscope_frd_radps = (0.1, 0.2, 0.3)
-            magnetometer_frd_tesla = (22e-6, 0.0, -43e-6)
+            magnetometer_frd_tesla = (40.9e-6, 0.0, 17.2e-6)
             barometer_pressure_pa = 101325.0
             barometer_altitude_m = 1.2
             latitude_deg = 16.8661
@@ -66,8 +70,57 @@ class SITLTransportTests(unittest.TestCase):
         self.assertEqual(sensor["time_usec"], 2000)
         self.assertEqual(sensor["xacc"], 1.0)
         self.assertEqual(sensor["xgyro"], 0.1)
+        self.assertAlmostEqual(sensor["xmag"], 0.409)
+        self.assertAlmostEqual(sensor["zmag"], 0.172)
+        self.assertAlmostEqual(sensor["abs_pressure"], 1013.25)
         self.assertEqual(len(transport.connection.mav.hil_gps), 1)
         self.assertEqual(len(transport.connection.mav.hil_state), 1)
+
+    def test_armed_actuator_message_applies_motor_thrust(self):
+        model = mujoco.MjModel.from_xml_path(
+            str(MODEL_PATH)
+        )
+        data = mujoco.MjData(model)
+        transport = object.__new__(SITLTransport)
+        transport.model = model
+        transport.data = data
+        transport.connection = FakeConnection()
+        transport.connection.incoming.append(
+            SimpleNamespace(
+                time_usec=2000,
+                controls=(0.1, 0.2, 0.3, 0.4) + (0.0,) * 12,
+                mode=128,
+            )
+        )
+
+        applied = transport.apply_latest_actuator_payload()
+
+        self.assertEqual(applied["thrust_fr"], 1.5)
+        self.assertEqual(applied["thrust_rl"], 3.0)
+        self.assertEqual(applied["thrust_fl"], 4.5)
+        self.assertEqual(applied["thrust_rr"], 6.0)
+
+    def test_disarmed_actuator_message_keeps_motors_off(self):
+        model = mujoco.MjModel.from_xml_path(
+            str(MODEL_PATH)
+        )
+        data = mujoco.MjData(model)
+        transport = object.__new__(SITLTransport)
+        transport.model = model
+        transport.data = data
+        transport.connection = FakeConnection()
+        transport.connection.incoming.append(
+            SimpleNamespace(
+                time_usec=2000,
+                controls=(1.0,) * 16,
+                mode=0,
+            )
+        )
+
+        applied = transport.apply_latest_actuator_payload()
+
+        self.assertTrue(all(value == 0.0 for value in applied.values()))
+        self.assertTrue(all(value == 0.0 for value in data.ctrl))
 
 
 if __name__ == "__main__":

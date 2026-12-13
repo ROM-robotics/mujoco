@@ -13,4 +13,7 @@ windows:
   - CatchyDrone:
       root: ~/Desktop/Git/mujoco
       panes:
-        - clear; cd ~/Desktop/Git/mujoco && unset PYTHONPATH && source myanmar_readme/.venv/bin/activate && python myanmar_readme/drone/box_frame_catchy_drone.py
+        - clear; cd ~/Desktop/Git/mujoco && unset PYTHONPATH && source myanmar_readme/.venv/bin/activate && myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh --viewer
+  - qgc:
+      panes:
+        - clear; /home/mr_robot/Documents/QGroundControl-x86_64.AppImage
