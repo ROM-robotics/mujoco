@@ -1,0 +1,224 @@
+
+=== sensor_accel ===
+
+TOPIC: sensor_accel 3 instances
+
+Instance 0:
+ sensor_accel
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75500000 (0 us before timestamp)
+    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))
+    x: 0.00000
+    y: 0.00000
+    z: -9.80665
+    temperature: 25.00000
+    error_count: 0
+    clip_counter: [0, 0, 0]
+    samples: 1
+
+
+Instance 1:
+
+Instance 2:
+
+=== sensor_gyro ===
+
+TOPIC: sensor_gyro 3 instances
+
+Instance 0:
+ sensor_gyro
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75500000 (0 us before timestamp)
+    device_id: 1310988 (Type: 0x14, SIMULATION:1 (0x01))
+    x: 0.00000
+    y: 0.00000
+    z: 0.00000
+    temperature: 25.00000
+    error_count: 0
+    clip_counter: [0, 0, 0]
+    samples: 1
+
+
+Instance 1:
+
+Instance 2:
+
+=== sensor_baro ===
+
+TOPIC: sensor_baro 2 instances
+
+Instance 0:
+ sensor_baro
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75500000 (0 us before timestamp)
+    device_id: 6620172 (Type: 0x65, SIMULATION:1 (0x04))
+    pressure: 100723.03906
+    temperature: 25.00000
+    error_count: 0
+
+Instance 1:
+ sensor_baro
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75500000 (0 us before timestamp)
+    device_id: 6620428 (Type: 0x65, SIMULATION:1 (0x05))
+    pressure: 100723.03906
+    temperature: 25.00000
+    error_count: 0
+
+=== sensor_mag ===
+
+TOPIC: sensor_mag
+ sensor_mag
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75500000 (0 us before timestamp)
+    device_id: 197388 (Type: 0x03, SIMULATION:1 (0x03))
+    x: 0.40867
+    y: -0.01827
+    z: 0.17180
+    temperature: 25.00000
+    error_count: 0
+
+=== sensor_gps ===
+
+TOPIC: sensor_gps
+ sensor_gps
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 0
+    latitude_deg: 16.866100
+    longitude_deg: 96.195099
+    altitude_msl_m: 50.221000
+    altitude_ellipsoid_m: 50.221000
+    time_utc_usec: 75500000
+    device_id: 0 (Type: 0x00, UNKNOWN:0 (0x00))
+    s_variance_m_s: 0.25000
+    c_variance_rad: 0.50000
+    eph: 0.20000
+    epv: 0.20000
+    hdop: 0.00000
+    vdop: 0.00000
+    noise_per_ms: 0
+    jamming_indicator: 0
+    vel_m_s: 0.00000
+    vel_n_m_s: 0.00000
+    vel_e_m_s: 0.00000
+    vel_d_m_s: 0.00000
+    cog_rad: nan
+    timestamp_time_relative: 0
+    system_error: 0
+    heading: nan
+    heading_offset: nan
+    heading_accuracy: 0.00000
+    rtcm_injection_rate: 0.00000
+    automatic_gain_control: 0
+    fix_type: 3
+    jamming_state: 0
+    spoofing_state: 0
+    authentication_state: 0
+    vel_ned_valid: True
+    satellites_used: 10
+    selected_rtcm_instance: 0
+    rtcm_crc_failed: False
+    rtcm_msg_used: 0
+
+
+=== actuator_motors ===
+
+TOPIC: actuator_motors
+ actuator_motors
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75500000 (0 us before timestamp)
+    control: [0.00152, 0.00048, 0.00157, 0.00043, nan, nan, nan, nan, nan, nan, nan, nan]
+    reversible_flags: 0
+
+
+=== actuator_outputs_sim ===
+
+TOPIC: actuator_outputs_sim
+ actuator_outputs_sim
+    timestamp: 75500000 (0.000000 seconds ago)
+    noutputs: 16
+    output: [0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000]
+
+
+=== vehicle_attitude ===
+
+TOPIC: vehicle_attitude
+ vehicle_attitude
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75496000 (4000 us before timestamp)
+    q: [0.99992, -0.00003, -0.00065, 0.01302] (Roll: -0.0 deg, Pitch: -0.1 deg, Yaw: 1.5 deg)
+    delta_q_reset: [1.00000, -0.00000, -0.00000, -0.00023]
+    quat_reset_counter: 2
+
+
+=== vehicle_local_position ===
+
+TOPIC: vehicle_local_position
+ vehicle_local_position
+    timestamp: 75500000 (0.000000 seconds ago)
+    timestamp_sample: 75496000 (4000 us before timestamp)
+    ref_timestamp: 692000
+    ref_lat: 16.866100
+    ref_lon: 96.195100
+    x: 0.04087
+    y: -0.11353
+    z: -0.05649
+    delta_xy: [0.00000, 0.00000]
+    delta_z: -50.26028
+    vx: 0.00736
+    vy: 0.00004
+    vz: -0.03949
+    z_deriv: -0.01449
+    delta_vxy: [-0.00000, 0.00004]
+    delta_vz: -0.00490
+    ax: 0.01361
+    ay: -0.00201
+    az: 0.00187
+    heading: 0.02605
+    heading_var: 0.01396
+    unaided_heading: 0.03422
+    delta_heading: -0.00046
+    tilt_var: 0.00072
+    ref_alt: 50.22100
+    dist_bottom: 0.01000
+    dist_bottom_var: 0.00010
+    delta_dist_bottom: -50.26028
+    eph: 0.16939
+    epv: 0.15413
+    evh: 0.11076
+    evv: 0.06388
+    vxy_max: inf
+    vz_max: inf
+    hagl_min: inf
+    hagl_max_z: inf
+    hagl_max_xy: inf
+    xy_valid: True
+    z_valid: True
+    v_xy_valid: True
+    v_z_valid: True
+    xy_reset_counter: 4
+    z_reset_counter: 2
+    vxy_reset_counter: 3
+    vz_reset_counter: 1
+    heading_reset_counter: 2
+    heading_good_for_control: True
+    xy_global: True
+    z_global: True
+    dist_bottom_valid: False
+    dist_bottom_reset_counter: 2
+    dist_bottom_sensor_bitfield: 0
+    dead_reckoning: False
+
+=== vehicle_command_ack ===
+
+TOPIC: vehicle_command_ack
+ vehicle_command_ack
+    timestamp: 74708000 (0.792000 seconds ago)
+    command: 400
+    result_param2: 0
+    target_component: 190
+    result: 0
+    result_param1: 0
+    target_system: 245
+    from_external: False
+

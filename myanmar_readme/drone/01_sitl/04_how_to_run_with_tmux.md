@@ -1,92 +1,155 @@
-# MuJoCo + PX4 SITL ကို tmuxinator ဖြင့် run စမ်းရန်
+# tmuxinator နှင့် Catchy / PX4 / QGC connection trials
 
-`myanmar_readme/drone/test_trials` script သည်
-`myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml` ကို အသုံးပြုပြီး
-PX4 SITL နှင့် MuJoCo Catchy Drone ကို အကြိမ်ရေသတ်မှတ်၍ စတင်စမ်းသပ်သည်။
-YAML ထဲရှိ MuJoCo window သည်
-`myanmar_readme/drone/01_sitl/scripts/run_px4_sitl.sh --viewer` ကို run ပြီး
-၎င်းက PX4 SITL ကို `/home/mr_robot/Desktop/PX4-Autopilot` မှ စတင်ကာ
-MuJoCo bridge နှင့် viewer ကို ဖွင့်ပေးသည်။ Viewer ကိုပိတ်ခြင်း သို့မဟုတ်
-tmux session ကိုပိတ်ခြင်းအခါ PX4 process ကိုပါ ရှင်းလင်းပိတ်ပေးသည်။
-Gazebo သုံးစဉ်က `PX4_GZ_WORLD`,
-`PX4_SIM_MODEL=gz_x500_mono_cam` နှင့် `-i 1` တို့ကို ဒီ setup မှာ မသုံးပါ။
-Runner ၏ default များဖြစ်သော `PX4_SYS_AUTOSTART=10016` နှင့်
-`PX4_SIM_MODEL=none` ကို အသုံးပြုကာ Gazebo environment ကိုလည်း ပိတ်ထားသည်။
-PX4 control allocator ၏ rotor position များကို MuJoCo model ၏ rotor တည်နေရာနှင့်
-ကိုက်ညီအောင် သတ်မှတ်ထားသည်။
+[01_catchy_only.yml](../../.tmuxinator/02_catchy_only/01_catchy_only.yml) သည်
+session `B Y N T E C H` ကို ဖန်တီးသည်။ လက်ရှိ YAML က PX4၊ MuJoCo viewer နှင့်
+QGroundControl ကို အတူဖွင့်သည်။
 
-တစ်ကြိမ်သာ အပြန်အလှန် run လိုပါက repository root မှ tmuxinator ဖြင့် စတင်ပါ။
+| Window | Command / behavior |
+|---|---|
+| `CatchyDrone` | `run_px4_sitl.sh --viewer` → PX4 + Catchy `--sitl` viewer |
+| `qgc` | `/home/mr_robot/Documents/QGroundControl-x86_64.AppImage` |
+
+လိုအပ်ချက်များသည် `tmux`, `tmuxinator`, GUI desktop၊ project venv နှင့်
+`~/Desktop/PX4-Autopilot/build/px4_sitl_default/bin/px4` ဖြစ်သည်။
+YAML root / QGC path မိမိစက်နှင့်မကိုက်ပါက YAML ထဲတွင် ပြောင်းပါ။
+
+## 1. Interactive session စတင်ရန်
 
 ```bash
+cd ~/Desktop/Git/mujoco
+# Unset Python path
+unset PYTHONPATH
+# Activate environment
+source myanmar_readme/.venv/bin/activate
+# Run command
 tmuxinator start -p myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml
 ```
 
-ရပ်ရန်:
+tmux ကို detach လုပ်ရန် `Ctrl+b` ပြီး `d` နှိပ်ပါ။ Detach လုပ်ခြင်းက processes
+ကို မရပ်ပါ။ Detached session ပြန်ဝင်ရန်:
 
 ```bash
+cd ~/Desktop/Git/mujoco
+# Unset Python path
+unset PYTHONPATH
+# Activate environment
+source myanmar_readme/.venv/bin/activate
+# Run command
+tmux attach-session -t "B Y N T E C H"
+```
+
+Session တစ်ခုလုံး ရပ်ရန်:
+
+```bash
+cd ~/Desktop/Git/mujoco
+# Unset Python path
+unset PYTHONPATH
+# Activate environment
+source myanmar_readme/.venv/bin/activate
+# Run command
 tmux kill-session -t "B Y N T E C H"
 ```
 
-Trial အကြိမ်ကြိမ် run စမ်းပါက တစ်ခုစီတွင် သတ်မှတ်ချိန်အတွင်း tmux session
-အသက်ရှင်နေကြောင်း စစ်ပြီး အဲဒီ session ကိုသာ ရပ်ပေးသည်။ အခြား tmux session
-သို့မဟုတ် process များကို မရပ်ပါ။
+MuJoCo runner က ၎င်းစတင်ထားသော PX4 process/descendants ကို cleanup လုပ်သည်။
+အမည်တူ session ရှိပြီးသားအခြေအနေကို အရင်စစ်ပြီး မိမိလိုချိန်မှ ပိတ်ပါ။
 
-## QGroundControl ဖြင့် စမ်းသပ်ရန်
+## 2. `test_trials` ဖြင့် connection စစ်ရန်
 
-စတင်ချိန်တွင် drone သည် MuJoCo ကြမ်းပြင်ပေါ်တွင် disarmed အနေအထားဖြင့်ရှိပြီး
-motor output သုညဖြစ်သည်။ QGroundControl သည် PX4 ၏ MAVLink UDP `14550` link ကို
-အလိုအလျောက် တွေ့သင့်သည်။ QGC တွင် link မပေါ်ပါက
-**Application Settings → Comm Links** တွင် UDP link ကို `14550` port ဖြင့်
-ဖွင့်ထားကြောင်း စစ်ပါ။
-
-1. QGC တွင် vehicle ချိတ်ဆက်ပြီး arm လုပ်ပါ။ Armed ဖြစ်မှ MuJoCo rotor များ
-   လည်ပြီး thrust ထွက်မည်။
-2. QGC ၏ takeoff command ပေးပြီး အမြင့်တက်/hover ဖြစ်ကြောင်း ကြည့်ပါ။
-3. QGC မှ land လုပ်ပြီး ကြမ်းပြင်ပေါ်ရောက်မှ disarm လုပ်ပါ။
-
-လိုအပ်ချက်များမှာ `tmux`, `tmuxinator`, `myanmar_readme/.venv` နှင့် GUI
-အသုံးပြုနိုင်သော desktop session ဖြစ်သည်။ YAML ထဲတွင် QGroundControl ကို
-`/home/mr_robot/Documents/QGroundControl-x86_64.AppImage` မှ စတင်ရန်
-သတ်မှတ်ထားသည်။ မိမိစက်တွင် path ကွာပါက
-`myanmar_readme/.tmuxinator/02_catchy_only/01_catchy_only.yml` ထဲက path ကို
-ပြင်ပါ။
-
-## Run နည်း
-
-Repository root မှ အောက်ပါအတိုင်း run ပါ။ ပထမ argument သည် trial အရေအတွက်၊
-ဒုတိယ argument သည် trial တစ်ခုစီအတွက် စောင့်မည့် စက္ကန့်ဖြစ်သည်။
+Trial တစ်ကြိမ်၊ wall-clock 120 seconds စမ်းရန်:
 
 ```bash
-unset PYTHONPATH
 cd ~/Desktop/Git/mujoco
+# Unset Python path
+unset PYTHONPATH
+# Activate environment
+source myanmar_readme/.venv/bin/activate
+# Run command
+bash myanmar_readme/drone/test_trials 1 120
+```
+
+Trial နှစ်ကြိမ်၊ တစ်ကြိမ်လျှင် 180 seconds စမ်းရန်:
+
+```bash
+cd ~/Desktop/Git/mujoco
+# Unset Python path
+unset PYTHONPATH
+# Activate environment
+source myanmar_readme/.venv/bin/activate
+# Run command
 bash myanmar_readme/drone/test_trials 2 180
 ```
 
-Default တန်ဖိုးများဖြစ်သော trial ၁ ကြိမ်၊ တစ်ကြိမ်လျှင် ၁၂၀ စက္ကန့်ကို
-အသုံးပြုလိုပါက argument မပေးဘဲ run နိုင်သည်။
+Arguments မပေးလျှင် default သည် trial တစ်ကြိမ် / 120 seconds ဖြစ်သည်။
+Script က session ကို detached စပြီး duration ပြည့်ချိန် သို့မဟုတ် failure/interrupt
+ဖြစ်ချိန်တွင် ဖန်တီးထားသော session ကို ပိတ်သည်။ အမည်တူ session ရှိပြီးသားဆို
+၎င်းကို မထိဘဲ error ထုတ်သည်။
+
+## စစ်ဆေးသည့်အရာများ
+
+`check_sitl_connection.py` သည် အောက်ပါအချက်များကို စစ်သည်။
+
+1. tmux panes `CatchyDrone` နှင့် `qgc` ရှိခြင်း။
+2. PX4 `1/1` မှ fresh HEARTBEAT နှင့် ATTITUDE telemetry ရခြင်း။
+3. `MAV_SYS_ID` parameter read request/response ရခြင်း။
+4. PX4 GCS link `18570 → 14550` တွင် received GCS heartbeat အမှန်တကယ်ရှိခြင်း။
+5. Bridge actuator stream connected ဖြစ်ပြီး နောက်ဆုံး timeout state မဖြစ်ခြင်း။
+
+Startup အတွက် အများဆုံး 30 seconds စောင့်သည်။ Trial duration က 30 ထက်တိုပါက
+အဲဒီ duration အတွင်းသာ စောင့်သည်။ ချိတ်ပြီးနောက် health failure ဖြစ်လျှင် nonzero
+exit code ဖြင့် trial fail လုပ်သည်။ Heartbeat/attitude freshness limit သည် 5 seconds ဖြစ်သည်။
+
+Checker သည် UDP `14540` ကို သုံးပြီး parameter read သာတောင်းသည်။ GCS heartbeat
+ကို ကိုယ်တိုင်မပို့သဖြင့် QGC မရှိခြင်းကို checker က ဖုံးမပေးပါ။ MAVSDK/MAVROS
+သို့မဟုတ် အခြား process က `14540` သုံးနေပါက trial မစမီ ရပ်ထားပါ။
+
+ဒီ script က connection validation ဖြစ်သည်။ Arm/takeoff command ကို အလိုအလျောက်
+မပို့ပါ။ Flight stability အတွက် [automated hover test](05_hover_validation.md) ကို သုံးပါ။
+
+## QGroundControl ဖြင့် manual စမ်းရန်
+
+Trial duration မကန့်သတ်လိုပါက interactive tmuxinator session ကို သုံးပါ။
+
+- QGC UDP `14550` link မှ vehicle ပေါ်လာသည်အထိ စောင့်ပါ။ Link မပေါ်ပါက
+  Application Settings → Comm Links တွင် UDP `14550` ကို စစ်ပါ။
+- PX4 preflight checks pass ဖြစ်ပြီးမှ arm/takeoff လုပ်ပါ။
+- Armed idle တွင် propellers ဖြည်းဖြည်းလည်ပြီး output မြင့်လာလျှင် ပိုမြန်လည်သည်။
+- Land လုပ်ပြီး ground ပေါ်ရောက်မှ disarm လုပ်ပါ။
+
+## Logs နှင့် troubleshooting
+
+Log files ကို `test_trials` ခေါ်သည့် working directory တွင် သိမ်းသည်။ ဒီစာတမ်း၏
+blocks အတိုင်း run လျှင် repository root တွင် အောက်ပါဖိုင်များ ရှိမည်။
+
+```text
+output_YYYYMMDD_HHMMSS.txt
+output_YYYYMMDD_HHMMSS_panes/trial_1/CatchyDrone.log
+output_YYYYMMDD_HHMMSS_panes/trial_1/qgc.log
+output_YYYYMMDD_HHMMSS_panes/trial_1/mavlink_status.log
+```
+
+Pane logs သည် tmux scrollback ထဲရှိ နောက်ဆုံး output ဖြစ်သည်။ Failure ဖြစ်သော်လည်း
+session မပိတ်မီ logs ကို ဖမ်းရန် ကြိုးစားသည်။ tmux pane အသက်ရှင်နေတာတစ်ခုတည်းကို
+success မသတ်မှတ်ပါ။
+
+Running session ၏ Catchy output ကို ကိုယ်တိုင်ကြည့်ရန်:
 
 ```bash
-unset PYTHONPATH
 cd ~/Desktop/Git/mujoco
-bash myanmar_readme/drone/test_trials
-```
-
-အခြား directory မှ run လိုပါက repository ၏ absolute path ဖြင့် script ကို
-ခေါ်ပါ။ Script သည် ကိုယ်တိုင် repository root သို့ `cd` လုပ်ပြီး
-`PYTHONPATH` ကိုရှင်းကာ project `.venv` ကို activate လုပ်သည်။
-
-```bash
+# Unset Python path
 unset PYTHONPATH
-cd ~/Desktop/Git/mujoco
-bash myanmar_readme/drone/test_trials 3 60
+# Activate environment
+source myanmar_readme/.venv/bin/activate
+# Run command
+tmux capture-pane -p -S -2000 -t "B Y N T E C H:CatchyDrone"
 ```
 
-Run log ကို စတင်ခေါ်သည့် directory ထဲရှိ `output_YYYYMMDD_HHMMSS.txt` တွင်
-သိမ်းသည်။ Trial အားလုံးအောင်မြင်ပါက session ကို အလိုအလျောက်ပိတ်သည်။
-ရပ်တန့်ရန် `Ctrl+C` နှိပ်နိုင်သည်။ အမည်တူ tmux session (`B Y N T E C H`)
-ရှိနေပါက script သည် အဲဒီ session ကို မထိဘဲ error ပြပြီး ထွက်မည်ဖြစ်သောကြောင့်
-မိမိစစ်ဆေးပြီးမှ အောက်ပါအတိုင်း ပိတ်ပါ။
+| Symptom | စစ်ရန် |
+|---|---|
+| Session already exists | Existing session ကို attach လုပ်စစ်ပါ၊ လိုလျှင် stop block ကို သုံးပါ |
+| No PX4 actuator stream | PX4 startup log၊ TCP 4560၊ model/config errors |
+| QGC heartbeat missing | QGC pane/AppImage၊ UDP 14550၊ PX4 GCS status |
+| Parameter/telemetry missing | UDP 14540 conflict၊ PX4 startup completion |
+| Generic runner ကိုပါ ထပ်ဖွင့်မရ | tmux session / other SITL ကို အရင်ရပ်ပါ |
 
-```bash
-tmux kill-session -t "B Y N T E C H"
-```
+Generic model workflow သည် သီးခြား runtime directory နှင့် config-driven parameters
+သုံးသည်။ ဤ tmux YAML သည် မူလ Catchy `--viewer` mode ကို ခေါ်နေဆဲဖြစ်သည်။

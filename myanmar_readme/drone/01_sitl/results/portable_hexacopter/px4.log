@@ -1,0 +1,278 @@
+PX4 per-model runtime and compatibility report: /tmp/mujoco_px4_FTQYfd
+INFO  [px4] instance: 0
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh etc/init.d-posix/rcS 0
+env SYS_AUTOSTART: 10016
+INFO  [param] selected parameter default file parameters.bson
+INFO  [param] selected parameter backup file parameters_backup.bson
+  SYS_AUTOCONFIG: curr: 0 -> new: 1
+  CA_ROTOR0_PX: curr: 0.0000 -> new: 0.4500
+  CA_ROTOR1_PX: curr: 0.0000 -> new: 0.2250
+  CA_ROTOR1_PY: curr: 0.0000 -> new: -0.3897
+  CA_ROTOR2_PX: curr: 0.0000 -> new: -0.2250
+  CA_ROTOR3_PX: curr: 0.0000 -> new: -0.4500
+  CA_ROTOR2_PY: curr: 0.0000 -> new: -0.3897
+  CA_ROTOR4_PX: curr: 0.0000 -> new: -0.2250
+  CA_ROTOR5_PX: curr: 0.0000 -> new: 0.2250
+  CA_ROTOR4_PY: curr: 0.0000 -> new: 0.3897
+  CA_ROTOR5_PY: curr: 0.0000 -> new: 0.3897
+  MAV_TYPE: curr: 0 -> new: 13
+  PWM_MAIN_FUNC1: curr: 0 -> new: 101
+  PWM_MAIN_FUNC3: curr: 0 -> new: 102
+  MPC_THR_HOVER: curr: 0.5000 -> new: 0.2725
+  PWM_MAIN_FUNC5: curr: 0 -> new: 103
+  PWM_MAIN_FUNC7: curr: 0 -> new: 104
+  CA_ROTOR_COUNT: curr: 0 -> new: 6
+  CA_ROTOR0_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR0_KM: curr: 0.0500 -> new: -0.0400
+  PWM_MAIN_FUNC9: curr: 0 -> new: 105
+  CA_ROTOR1_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR2_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR1_KM: curr: 0.0500 -> new: 0.0400
+  CA_ROTOR2_KM: curr: 0.0500 -> new: -0.0400
+  PWM_MAIN_FUNC11: curr: 0 -> new: 106
+  CA_ROTOR3_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR4_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR3_KM: curr: 0.0500 -> new: 0.0400
+  CA_ROTOR5_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR4_KM: curr: 0.0500 -> new: -0.0400
+  CA_ROTOR5_KM: curr: 0.0500 -> new: 0.0400
+  SYS_AUTOSTART: curr: 0 -> new: 10016
+  CAL_ACC0_ID: curr: 0 -> new: 1310988
+  CAL_GYRO0_ID: curr: 0 -> new: 1310988
+  CAL_ACC1_ID: curr: 0 -> new: 1310996
+  CAL_GYRO1_ID: curr: 0 -> new: 1310996
+  CAL_ACC2_ID: curr: 0 -> new: 1311004
+  CAL_GYRO2_ID: curr: 0 -> new: 1311004
+  CAL_MAG0_ID: curr: 0 -> new: 197388
+  CAL_MAG0_PRIO: curr: -1 -> new: 50
+  CAL_MAG1_ID: curr: 0 -> new: 197644
+  CAL_MAG1_PRIO: curr: -1 -> new: 50
+  SENS_BOARD_X_OFF: curr: 0.0000 -> new: 0.0000
+  SENS_DPRES_OFF: curr: 0.0000 -> new: 0.0010
+INFO  [dataman] data manager file './dataman' size is 1208528 bytes
+INFO  [init] PX4_SIM_HOSTNAME: localhost
+INFO  [simulator_mavlink] Waiting for simulator to accept connection on TCP port 4560
+SITL transport ready: tcpin:0.0.0.0:4560; waiting for PX4 actuator stream
+INFO  [simulator_mavlink] Simulator connected on TCP port 4560.
+t=0.0s startup xyz=[0.   0.   0.08] tilt=[ 0. -0.]
+INFO  [lockstep_scheduler] setting initial absolute time to 4000 us
+INFO  [commander] LED: open /dev/led0 failed (22)
+PX4 actuator stream connected
+INFO  [uxrce_dds_client] init UDP agent IP:127.0.0.1, port:8888
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 18570 remote port 14550
+INFO  [tone_alarm] home set
+INFO  [mavlink] mode: Onboard, data rate: 4000000 B/s on udp port 14580 remote port 14540
+INFO  [mavlink] mode: Onboard, data rate: 4000 B/s on udp port 14280 remote port 14030
+INFO  [mavlink] mode: Gimbal, data rate: 400000 B/s on udp port 13030 remote port 13280
+INFO  [logger] logger started (mode=all)
+INFO  [logger] Start file log (type: full)
+INFO  [logger] [logger] ./log/2026-12-13/03_55_54.ulg	
+INFO  [logger] Opened full log file: ./log/2026-12-13/03_55_54.ulg
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [px4] Startup script returned successfully
+INFO  [mavlink] partner IP: 127.0.0.1
+ACK command=211 result=0
+t=2.0s startup xyz=[0.   0.   0.06] tilt=[ 0. -0.]
+t=4.0s startup xyz=[0.   0.   0.06] tilt=[ 0. -0.]
+INFO  [commander] [32mReady for takeoff![0m
+t=6.0s startup xyz=[0.   0.   0.06] tilt=[ 0. -0.]
+t=8.0s startup xyz=[0.   0.   0.06] tilt=[ 0. -0.]
+Phase: arming at t=8.00s
+Command 400 at t=8.00s
+INFO  [commander] Armed by external command	
+INFO  [tone_alarm] arming warning
+ACK command=400 result=0
+Phase: takeoff at t=8.51s
+Command 22 at t=8.52s
+ACK command=22 result=0
+t=10.0s takeoff xyz=[0.   0.   0.06] tilt=[ 0.01 -0.  ]
+INFO  [commander] Takeoff detected	
+t=12.0s takeoff xyz=[0.03  0.    0.077] tilt=[ 2.98 -0.57]
+Command 22 at t=13.52s
+ACK command=22 result=0
+t=14.0s takeoff xyz=[0.379 0.097 1.28 ] tilt=[-1.98 -0.06]
+t=16.0s takeoff xyz=[0.082 0.115 1.724] tilt=[0.29 0.12]
+Phase: settling at t=16.56s
+t=18.0s settling xyz=[-0.005  0.096  1.944] tilt=[ 0.02 -0.02]
+t=20.0s settling xyz=[-0.073  0.108  2.026] tilt=[ 0.1  -0.02]
+t=22.0s settling xyz=[-0.1    0.149  2.057] tilt=[-0.09  0.1 ]
+t=24.0s settling xyz=[-0.137  0.133  2.07 ] tilt=[0.03 0.04]
+Phase: hover at t=24.57s
+t=26.0s hover xyz=[-0.151  0.132  2.074] tilt=[ 0.02 -0.08]
+t=28.0s hover xyz=[-0.178  0.15   2.076] tilt=[-0.02  0.1 ]
+t=30.0s hover xyz=[-0.177  0.124  2.081] tilt=[ 0.04 -0.02]
+t=32.0s hover xyz=[-0.172  0.117  2.077] tilt=[-0.03 -0.1 ]
+t=34.0s hover xyz=[-0.214  0.117  2.08 ] tilt=[-0.03  0.13]
+t=36.0s hover xyz=[-0.213  0.091  2.078] tilt=[0.09 0.01]
+t=38.0s hover xyz=[-0.204  0.095  2.077] tilt=[-0.   -0.05]
+t=40.0s hover xyz=[-0.226  0.088  2.078] tilt=[-0.12  0.07]
+t=42.0s hover xyz=[-0.224  0.039  2.077] tilt=[0.12 0.06]
+t=44.0s hover xyz=[-0.209  0.046  2.077] tilt=[ 0.03 -0.05]
+t=46.0s hover xyz=[-0.217  0.052  2.08 ] tilt=[-0.02 -0.09]
+t=48.0s hover xyz=[-0.244  0.019  2.077] tilt=[0.02 0.12]
+t=50.0s hover xyz=[-0.23   0.022  2.081] tilt=[-0.02  0.04]
+t=52.0s hover xyz=[-0.209  0.029  2.077] tilt=[-0.   -0.06]
+t=54.0s hover xyz=[-0.204  0.003  2.08 ] tilt=[0.07 0.05]
+Phase: disturbance at t=54.57s
+Phase: recovery at t=55.07s
+t=56.0s recovery xyz=[-0.128 -0.009  2.074] tilt=[0.38 0.13]
+t=58.0s recovery xyz=[-0.244  0.01   2.08 ] tilt=[-0.29  0.05]
+t=60.0s recovery xyz=[-0.217 -0.02   2.075] tilt=[0.09 0.01]
+t=62.0s recovery xyz=[-0.22  -0.033  2.08 ] tilt=[-0.   -0.07]
+t=64.0s recovery xyz=[-0.23  -0.056  2.075] tilt=[-0.05  0.1 ]
+t=66.0s recovery xyz=[-0.197 -0.042  2.08 ] tilt=[0.06 0.02]
+t=68.0s recovery xyz=[-0.184 -0.035  2.075] tilt=[-0.02 -0.05]
+t=70.0s recovery xyz=[-0.176 -0.064  2.08 ] tilt=[-0.07  0.03]
+Phase: landing at t=70.07s
+Command 21 at t=70.07s
+INFO  [commander] Landing at current position	
+ACK command=21 result=0
+t=72.0s landing xyz=[ 1.000e-03 -5.390e-01  1.046e+00] tilt=[1.18 1.48]
+t=74.0s landing xyz=[-0.076 -0.504  0.24 ] tilt=[0.01 0.01]
+Command 21 at t=75.07s
+INFO  [commander] Landing at current position	
+ACK command=21 result=0
+t=76.0s landing xyz=[-0.096 -0.414  0.06 ] tilt=[-0.01  0.  ]
+INFO  [commander] Landing detected	
+Phase: disarming at t=77.32s
+Command 400 at t=77.32s
+INFO  [commander] Disarmed by external command	
+INFO  [tone_alarm] notify neutral
+ACK command=400 result=0
+WARN  [health_and_arming_checks] Preflight Fail: height estimate not stable
+{
+  "passed": true,
+  "failure": null,
+  "completed_land_and_disarm": true,
+  "model_path": "/home/mr_robot/Desktop/Git/mujoco/myanmar_readme/drone/01_sitl/scripts/examples/hexacopter.xml",
+  "ground_z_m": 0.05989224457976561,
+  "model_sha256": "d5a27195de80db731c5d6dfb3d5793d44d0540f3814c7256e42e984311e522b2",
+  "adapter_config_path": "/home/mr_robot/Desktop/Git/mujoco/myanmar_readme/drone/01_sitl/scripts/configs/hexacopter.json",
+  "actuator_channels": {
+    "motor_a": 0,
+    "motor_b": 2,
+    "motor_c": 4,
+    "motor_d": 6,
+    "motor_e": 8,
+    "motor_f": 10
+  },
+  "model_mass_kg": 2.0,
+  "physics_timestep_s": 0.002,
+  "target_enu_m": [
+    3.866840982443397e-20,
+    2.9445841296322974e-19,
+    2.059892244579766
+  ],
+  "hover_requested_seconds": 30.0,
+  "limits": {
+    "max_altitude_error_m": 0.2,
+    "max_horizontal_error_m": 0.25,
+    "max_tilt_deg": 5.0,
+    "max_speed_mps": 0.3
+  },
+  "hover": {
+    "duration_s": 29.94800000002346,
+    "sample_count": 600,
+    "max_altitude_error_m": 0.022279053925934544,
+    "altitude_rmse_m": 0.01818044242002473,
+    "max_horizontal_error_m": 0.24653418758637838,
+    "max_tilt_deg": 0.15238979188324336,
+    "max_speed_mps": 0.029514775908180767,
+    "mean_motor_thrust_n": {
+      "motor_a": 3.2696801042556762,
+      "motor_b": 3.269700103998184,
+      "motor_c": 3.2699001014232634,
+      "motor_d": 3.269720103740692,
+      "motor_e": 3.269820102453232,
+      "motor_f": 3.2699801003932953
+    },
+    "passed": true
+  },
+  "recovery_last_5_seconds": {
+    "duration_s": 4.999999999988347,
+    "sample_count": 101,
+    "max_altitude_error_m": 0.021922565659765247,
+    "altitude_rmse_m": 0.01841344203869788,
+    "max_horizontal_error_m": 0.22381939096655706,
+    "max_tilt_deg": 0.11877107908921049,
+    "max_speed_mps": 0.024435719964339124,
+    "mean_motor_thrust_n": {
+      "motor_a": 3.270653557069231,
+      "motor_b": 3.2705347467176984,
+      "motor_c": 3.2701783156631015,
+      "motor_d": 3.2693466432023754,
+      "motor_e": 3.269109022499311,
+      "motor_f": 3.269940694960037
+    },
+    "passed": true
+  },
+  "disturbance_newtons": 1.0,
+  "barometer_noise_std_pa": 0.1,
+  "sensor_faults": [],
+  "uorb_topics_observed": {
+    "sensor_accel": true,
+    "sensor_gyro": true,
+    "sensor_baro": true,
+    "sensor_mag": true,
+    "sensor_gps": true,
+    "actuator_motors": true,
+    "actuator_outputs_sim": true,
+    "vehicle_attitude": true,
+    "vehicle_local_position": true,
+    "vehicle_command_ack": true,
+    "distance_sensor": true,
+    "vehicle_visual_odometry": true
+  },
+  "command_acknowledgments": [
+    {
+      "time_s": 1.5420000000000011,
+      "command": 211,
+      "result": 0
+    },
+    {
+      "time_s": 8.017999999999347,
+      "command": 400,
+      "result": 0
+    },
+    {
+      "time_s": 8.521999999999515,
+      "command": 22,
+      "result": 0
+    },
+    {
+      "time_s": 13.526000000001186,
+      "command": 22,
+      "result": 0
+    },
+    {
+      "time_s": 70.08200000001807,
+      "command": 21,
+      "result": 0
+    },
+    {
+      "time_s": 75.08600000000641,
+      "command": 21,
+      "result": 0
+    },
+    {
+      "time_s": 77.32800000000118,
+      "command": 400,
+      "result": 0
+    }
+  ],
+  "wall_seconds": 90.20638612200037
+}
+
+PX4 Exiting...
+Exiting NOW.

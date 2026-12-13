@@ -1,0 +1,4 @@
+# Validated with Python 3.11 and NumPy 2.4.6 on Linux.
+mujoco==4.1.0
+numpy>=1.26,<3
+pymavlink==2.4.50

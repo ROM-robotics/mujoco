@@ -1,0 +1,20 @@
+{
+  "model_path": "../examples/hexacopter.xml",
+  "body_name": "hex_vehicle",
+  "free_joint_name": "hex_free",
+  "world_frame": "ENU",
+  "body_frame": "FLU",
+  "imu_site": "imu_center",
+  "accelerometer_sensor": "hex_accel",
+  "gyroscope_sensor": "hex_gyro",
+  "rangefinder_sensor": "hex_range",
+  "publish_vision_odometry": true,
+  "rotors": [
+    {"actuator": "motor_a", "channel": 0},
+    {"actuator": "motor_b", "channel": 2},
+    {"actuator": "motor_c", "channel": 4},
+    {"actuator": "motor_d", "channel": 6},
+    {"actuator": "motor_e", "channel": 8},
+    {"actuator": "motor_f", "channel": 10}
+  ]
+}

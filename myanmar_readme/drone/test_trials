@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Catchy Drone tmuxinator session repeatedly and verify it stays alive.
+# Start Catchy trials and verify PX4, QGC, telemetry and the actuator stream.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -43,11 +43,19 @@ if [[ -z "$SESSION" ]]; then
 fi
 
 LOG_FILE="$CALLER_DIR/output_$(date +%Y%m%d_%H%M%S).txt"
+LOG_DIRECTORY="${LOG_FILE%.txt}_panes"
+mkdir -p "$LOG_DIRECTORY"
 exec > >(tee -i "$LOG_FILE") 2>&1
 echo "Log file: $LOG_FILE"
 echo "Config: $CONFIG"
 echo "Repository: $REPO_ROOT"
 echo "Running $TRIALS trial(s), each for up to $TIMEOUT seconds."
+echo "Pane and MAVLink status logs: $LOG_DIRECTORY"
+PX4_MAVLINK="${PX4_DIRECTORY:-/home/mr_robot/Desktop/PX4-Autopilot}/build/px4_sitl_default/bin/px4-mavlink"
+if [[ ! -x "$PX4_MAVLINK" ]]; then
+  echo "ERROR: PX4 MAVLink command not found: $PX4_MAVLINK" >&2
+  exit 1
+fi
 
 session_started=0
 cleanup_session() {
@@ -75,17 +83,13 @@ for ((i = 1; i <= TRIALS; i++)); do
     exit 1
   fi
 
-  start=$SECONDS
-  while ((SECONDS - start < TIMEOUT)); do
-    if ! tmux has-session -t "$SESSION" 2>/dev/null; then
-      session_started=0
-      echo "ERROR: tmux session '$SESSION' ended during trial $i." >&2
-      exit 1
-    fi
-    sleep 1
-  done
+  "$REPO_ROOT/myanmar_readme/.venv/bin/python" \
+    "$REPO_ROOT/myanmar_readme/drone/01_sitl/scripts/check_sitl_connection.py" \
+    --seconds "$TIMEOUT" --session "$SESSION" \
+    --px4-mavlink "$PX4_MAVLINK" \
+    --log-directory "$LOG_DIRECTORY/trial_$i"
 
-  echo "Trial $i/$TRIALS: session remained active for ${TIMEOUT}s."
+  echo "Trial $i/$TRIALS: PX4/QGC connections verified."
   cleanup_session
 done
 

@@ -1,0 +1,528 @@
+INFO  [px4] instance: 0
+INFO  [px4] assuming working directory is rootfs, no symlinks needed.
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh etc/init.d-posix/rcS 0
+env SYS_AUTOSTART: 10016
+INFO  [param] selected parameter default file parameters.bson
+INFO  [param] importing from 'parameters.bson'
+INFO  [parameters] BSON document size 607 bytes, decoded 607 bytes (INT32:19, FLOAT:11)
+INFO  [param] selected parameter backup file parameters_backup.bson
+INFO  [dataman] data manager file './dataman' size is 1208528 bytes
+INFO  [init] PX4_SIM_HOSTNAME: localhost
+INFO  [simulator_mavlink] Waiting for simulator to accept connection on TCP port 4560
+SITL transport ready: tcpin:0.0.0.0:4560; waiting for PX4 actuator stream
+INFO  [simulator_mavlink] Simulator connected on TCP port 4560.
+t=0.0s startup xyz=[ 0.   -0.    0.23] tilt=[ 0. -0.]
+INFO  [lockstep_scheduler] setting initial absolute time to 4000 us
+INFO  [commander] LED: open /dev/led0 failed (22)
+PX4 actuator stream connected
+INFO  [uxrce_dds_client] init UDP agent IP:127.0.0.1, port:8888
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 18570 remote port 14550
+INFO  [tone_alarm] home set
+INFO  [mavlink] mode: Onboard, data rate: 4000000 B/s on udp port 14580 remote port 14540
+INFO  [mavlink] mode: Onboard, data rate: 4000 B/s on udp port 14280 remote port 14030
+INFO  [mavlink] mode: Gimbal, data rate: 400000 B/s on udp port 13030 remote port 13280
+INFO  [logger] logger started (mode=all)
+WARN  [logger] Too many subscriptions, failed to add: battery_status 1
+WARN  [logger] Too many subscriptions, failed to add: battery_status 2
+WARN  [logger] Too many subscriptions, failed to add: differential_pressure 0
+WARN  [logger] Too many subscriptions, failed to add: differential_pressure 1
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 0
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 1
+WARN  [logger] Too many subscriptions, failed to add: sensor_accel 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_accel 1
+WARN  [logger] Too many subscriptions, failed to add: sensor_accel 2
+WARN  [logger] Too many subscriptions, failed to add: sensor_accel 3
+WARN  [logger] Too many subscriptions, failed to add: sensor_baro 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_baro 1
+WARN  [logger] Too many subscriptions, failed to add: sensor_baro 2
+WARN  [logger] Too many subscriptions, failed to add: sensor_baro 3
+WARN  [logger] Too many subscriptions, failed to add: sensor_gps 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_gps 1
+WARN  [logger] Too many subscriptions, failed to add: sensor_gnss_relative 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_gyro 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_gyro 1
+WARN  [logger] Too many subscriptions, failed to add: sensor_gyro 2
+WARN  [logger] Too many subscriptions, failed to add: sensor_gyro 3
+WARN  [logger] Too many subscriptions, failed to add: sensor_mag 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_mag 1
+WARN  [logger] Too many subscriptions, failed to add: sensor_mag 2
+WARN  [logger] Too many subscriptions, failed to add: sensor_mag 3
+WARN  [logger] Too many subscriptions, failed to add: sensor_optical_flow 0
+WARN  [logger] Too many subscriptions, failed to add: sensor_optical_flow 1
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu 1
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu 2
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu 3
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu_status 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu_status 1
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu_status 2
+WARN  [logger] Too many subscriptions, failed to add: vehicle_imu_status 3
+WARN  [logger] Too many subscriptions, failed to add: vehicle_magnetometer 1
+WARN  [logger] Too many subscriptions, failed to add: vehicle_magnetometer 2
+WARN  [logger] Too many subscriptions, failed to add: vehicle_magnetometer 3
+WARN  [logger] Too many subscriptions, failed to add: vehicle_optical_flow 0
+WARN  [logger] Too many subscriptions, failed to add: aux_global_position 0
+WARN  [logger] Too many subscriptions, failed to add: pps_capture 0
+WARN  [logger] Too many subscriptions, failed to add: actuator_motors 0
+WARN  [logger] Too many subscriptions, failed to add: actuator_servos 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_thrust_setpoint 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_thrust_setpoint 1
+WARN  [logger] Too many subscriptions, failed to add: vehicle_torque_setpoint 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_torque_setpoint 1
+WARN  [logger] Too many subscriptions, failed to add: fw_virtual_attitude_setpoint 0
+WARN  [logger] Too many subscriptions, failed to add: mc_virtual_attitude_setpoint 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_torque_setpoint_virtual_mc 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_torque_setpoint_virtual_fw 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_thrust_setpoint_virtual_mc 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_thrust_setpoint_virtual_fw 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_angular_velocity_groundtruth 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_attitude_groundtruth 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_global_position_groundtruth 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_local_position_groundtruth 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_airspeed 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_global_position 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_global_position 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_global_position 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_global_position 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_aux_vel 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_baro_hgt 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_baro_hgt 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_baro_hgt 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_baro_hgt 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_drag 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_hgt 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_pos 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_vel 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_ev_yaw 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_hgt 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_fake_pos 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_hgt 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_hgt 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_hgt 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_hgt 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_pos 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_pos 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_pos 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_pos 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_vel 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_vel 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_vel 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_vel 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gnss_yaw 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gravity 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gravity 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gravity 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_gravity 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_mag 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_mag 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_mag 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_mag 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_optical_flow 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_optical_flow 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_optical_flow 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_optical_flow 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_rng_hgt 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_rng_hgt 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_rng_hgt 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_rng_hgt 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_aid_src_sideslip 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_attitude 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_attitude 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_attitude 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_attitude 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_baro_bias 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_baro_bias 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_baro_bias 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_baro_bias 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_bias3d 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 0
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_ev_pos_bias 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_event_flags 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_event_flags 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_event_flags 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_event_flags 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_global_position 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_global_position 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_global_position 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_global_position 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_gnss_hgt_bias 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_gnss_hgt_bias 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_gnss_hgt_bias 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_gnss_hgt_bias 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_gps_status 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_gps_status 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_gps_status 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_gps_status 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_test_ratios 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_test_ratios 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_test_ratios 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_test_ratios 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_variances 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_variances 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_variances 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovation_variances 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovations 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovations 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovations 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_innovations 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_local_position 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_local_position 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_local_position 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_local_position 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_odometry 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_odometry 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_odometry 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_odometry 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_optical_flow_vel 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_optical_flow_vel 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_optical_flow_vel 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_optical_flow_vel 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 1
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 2
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 3
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 4
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 5
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_selector_status 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_sensor_bias 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_sensor_bias 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_sensor_bias 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_sensor_bias 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_states 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_states 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_states 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_states 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_status 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_status 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_status 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_status 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_status_flags 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_status_flags 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_status_flags 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_status_flags 9
+WARN  [logger] Too many subscriptions, failed to add: estimator_wind 6
+WARN  [logger] Too many subscriptions, failed to add: estimator_wind 7
+WARN  [logger] Too many subscriptions, failed to add: estimator_wind 8
+WARN  [logger] Too many subscriptions, failed to add: estimator_wind 9
+WARN  [logger] Too many subscriptions, failed to add: yaw_estimator_status 6
+WARN  [logger] Too many subscriptions, failed to add: yaw_estimator_status 7
+WARN  [logger] Too many subscriptions, failed to add: yaw_estimator_status 8
+WARN  [logger] Too many subscriptions, failed to add: yaw_estimator_status 9
+WARN  [logger] Too many subscriptions, failed to add: ekf2_timestamps 0
+WARN  [logger] Too many subscriptions, failed to add: airspeed_validated 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_optical_flow 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_visual_odometry 0
+WARN  [logger] Too many subscriptions, failed to add: aux_global_position 0
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 0
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 1
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 2
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 3
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 4
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 5
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 6
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 7
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 8
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 9
+WARN  [logger] Too many subscriptions, failed to add: collision_constraints 0
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 0
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 1
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 2
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 3
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 4
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 5
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 6
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 7
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 8
+WARN  [logger] Too many subscriptions, failed to add: distance_sensor 9
+WARN  [logger] Too many subscriptions, failed to add: obstacle_distance_fused 0
+WARN  [logger] Too many subscriptions, failed to add: obstacle_distance 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_mocap_odometry 0
+WARN  [logger] Too many subscriptions, failed to add: vehicle_visual_odometry 0
+INFO  [logger] Start file log (type: full)
+INFO  [logger] [logger] ./log/2026-12-13/03_22_41.ulg	
+INFO  [logger] Opened full log file: ./log/2026-12-13/03_22_41.ulg
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [px4] Startup script returned successfully
+INFO  [mavlink] partner IP: 127.0.0.1
+ACK command=211 result=0
+t=2.0s startup xyz=[-0.    -0.     0.222] tilt=[ 0. -0.]
+INFO  [commander] [32mReady for takeoff![0m
+t=4.0s startup xyz=[-0.    -0.     0.222] tilt=[-0. -0.]
+t=6.0s startup xyz=[-0.    -0.     0.222] tilt=[0. 0.]
+t=8.0s startup xyz=[-0.    -0.     0.222] tilt=[-0. -0.]
+Phase: arming at t=8.00s
+Command 400 at t=8.00s
+INFO  [commander] Armed by external command	
+INFO  [tone_alarm] arming warning
+ACK command=400 result=0
+Phase: takeoff at t=8.53s
+Command 22 at t=8.53s
+ACK command=22 result=0
+INFO  [commander] Takeoff detected	
+t=10.0s takeoff xyz=[-0.     0.     0.222] tilt=[-0.  0.]
+t=12.0s takeoff xyz=[-0.     0.     0.222] tilt=[-0.02  0.  ]
+Command 22 at t=13.53s
+ACK command=22 result=0
+t=14.0s takeoff xyz=[-0.197  0.07   1.143] tilt=[ 0.83 -0.33]
+t=16.0s takeoff xyz=[-0.109  0.04   1.765] tilt=[-0.25  0.1 ]
+Phase: settling at t=17.17s
+t=18.0s settling xyz=[-0.1    0.026  2.06 ] tilt=[-0.05  0.01]
+t=20.0s settling xyz=[-0.117  0.015  2.169] tilt=[0.05 0.08]
+t=22.0s settling xyz=[-0.106  0.051  2.207] tilt=[ 0.01 -0.13]
+t=24.0s settling xyz=[-0.093  0.049  2.22 ] tilt=[-0.11 -0.08]
+Phase: hover at t=25.17s
+t=26.0s hover xyz=[-0.124  0.022  2.224] tilt=[0.1  0.06]
+t=28.0s hover xyz=[-0.119  0.037  2.217] tilt=[ 0.06 -0.03]
+t=30.0s hover xyz=[-0.1    0.045  2.21 ] tilt=[-0.06 -0.02]
+t=32.0s hover xyz=[-0.121  0.029  2.223] tilt=[0.03 0.04]
+t=34.0s hover xyz=[-0.125  0.029  2.234] tilt=[0.07 0.07]
+t=36.0s hover xyz=[-0.098  0.05   2.223] tilt=[-0.11 -0.08]
+t=38.0s hover xyz=[-0.119  0.031  2.212] tilt=[0.03 0.04]
+t=40.0s hover xyz=[-0.129  0.027  2.224] tilt=[0.06 0.06]
+t=42.0s hover xyz=[-0.106  0.057  2.234] tilt=[-0.04 -0.1 ]
+t=44.0s hover xyz=[-0.11   0.042  2.224] tilt=[-0.07 -0.01]
+t=46.0s hover xyz=[-0.128  0.02   2.213] tilt=[0.01 0.05]
+t=48.0s hover xyz=[-0.12   0.044  2.222] tilt=[ 0.08 -0.04]
+t=50.0s hover xyz=[-0.09   0.052  2.232] tilt=[-0.11 -0.04]
+t=52.0s hover xyz=[-0.112  0.029  2.224] tilt=[0.03 0.11]
+t=54.0s hover xyz=[-0.124  0.044  2.207] tilt=[0.03 0.02]
+Phase: disturbance at t=55.17s
+Phase: recovery at t=55.67s
+t=56.0s recovery xyz=[-0.043  0.06   2.212] tilt=[-1.38 -0.04]
+t=58.0s recovery xyz=[-0.127  0.033  2.229] tilt=[0.31 0.06]
+t=60.0s recovery xyz=[-0.134  0.026  2.227] tilt=[0.07 0.02]
+t=62.0s recovery xyz=[-0.106  0.049  2.213] tilt=[-0.07 -0.07]
+t=64.0s recovery xyz=[-0.117  0.047  2.21 ] tilt=[-0.02 -0.06]
+t=66.0s recovery xyz=[-0.131  0.024  2.228] tilt=[0.05 0.09]
+t=68.0s recovery xyz=[-0.103  0.041  2.23 ] tilt=[-0.06  0.01]
+t=70.0s recovery xyz=[-0.107  0.053  2.216] tilt=[-0.08 -0.09]
+Phase: landing at t=70.67s
+Command 21 at t=70.67s
+INFO  [commander] Landing at current position	
+ACK command=21 result=0
+t=72.0s landing xyz=[-0.137  0.023  1.589] tilt=[0.11 0.11]
+t=74.0s landing xyz=[-0.124  0.038  0.217] tilt=[0.02 0.01]
+INFO  [commander] Landing detected	
+Phase: disarming at t=75.13s
+Command 400 at t=75.13s
+INFO  [commander] Disarmed by external command	
+INFO  [tone_alarm] notify neutral
+ACK command=400 result=0
+{
+  "passed": true,
+  "failure": null,
+  "completed_land_and_disarm": true,
+  "model_path": "/home/mr_robot/Desktop/Git/mujoco/myanmar_readme/drone/box_frame_catchy_drone.xml",
+  "ground_z_m": 0.22189224457978438,
+  "model_sha256": "63a5642b43c091aa2a8b36b62002fc8abab780f3cd764a30ab916a078cc857af",
+  "model_mass_kg": 3.4443200000000003,
+  "physics_timestep_s": 0.002,
+  "target_enu_m": [
+    -4.68211931292695e-13,
+    -3.3859577038886104e-14,
+    2.2218922445797844
+  ],
+  "hover_requested_seconds": 30.0,
+  "limits": {
+    "max_altitude_error_m": 0.2,
+    "max_horizontal_error_m": 0.25,
+    "max_tilt_deg": 5.0,
+    "max_speed_mps": 0.3
+  },
+  "hover": {
+    "duration_s": 29.948000000024525,
+    "sample_count": 600,
+    "max_altitude_error_m": 0.01710169567396802,
+    "altitude_rmse_m": 0.008224240910888286,
+    "max_horizontal_error_m": 0.13550544958832555,
+    "max_tilt_deg": 0.14373871865389046,
+    "max_speed_mps": 0.026143436834693796,
+    "mean_motor_thrust_n": {
+      "fl": 8.447375319898129,
+      "fr": 8.447325320541859,
+      "rl": 8.447175322473049,
+      "rr": 8.447225321829318
+    },
+    "passed": true
+  },
+  "recovery_last_5_seconds": {
+    "duration_s": 4.999999999988347,
+    "sample_count": 101,
+    "max_altitude_error_m": 0.010855218391538024,
+    "altitude_rmse_m": 0.006822959563711783,
+    "max_horizontal_error_m": 0.1355429357452489,
+    "max_tilt_deg": 0.128810003711833,
+    "max_speed_mps": 0.02750457961992367,
+    "mean_motor_thrust_n": {
+      "fl": 8.443960759899404,
+      "fr": 8.444851837535897,
+      "rl": 8.445891428111803,
+      "rr": 8.444554811657065
+    },
+    "passed": true
+  },
+  "disturbance_newtons": 1.0,
+  "barometer_noise_std_pa": 0.1,
+  "sensor_faults": [],
+  "command_acknowledgments": [
+    {
+      "time_s": 1.5460000000000012,
+      "command": 211,
+      "result": 0
+    },
+    {
+      "time_s": 8.017999999999347,
+      "command": 400,
+      "result": 0
+    },
+    {
+      "time_s": 8.529999999999518,
+      "command": 22,
+      "result": 0
+    },
+    {
+      "time_s": 13.53800000000119,
+      "command": 22,
+      "result": 0
+    },
+    {
+      "time_s": 70.68200000001667,
+      "command": 21,
+      "result": 0
+    },
+    {
+      "time_s": 75.1340000000063,
+      "command": 400,
+      "result": 0
+    }
+  ],
+  "wall_seconds": 86.28954576999968
+}
+
+PX4 Exiting...
+Exiting NOW.

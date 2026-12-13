@@ -25,6 +25,10 @@ ROTOR_SPIN_DIRECTIONS = {
     "thrust_rl": -1.0,
     "thrust_rr": 1.0,
 }
+# Slow visual speeds keep two-blade propellers readable in the 60 Hz viewer.
+# These are animation rates, not simulated motor RPM.
+ROTOR_VISUAL_IDLE_HZ = 2.0
+ROTOR_VISUAL_MAX_HZ = 10.0
 
 
 def clamp(value: float, lower: float, upper: float) -> float:
@@ -132,6 +136,7 @@ def run_headless(model: mujoco.MjModel, data: mujoco.MjData, steps: int) -> None
 
 def run_viewer(model: mujoco.MjModel, data: mujoco.MjData) -> None:
     next_report_time = 1.0
+    rotor_phase = dict.fromkeys(ROTOR_SPIN_DIRECTIONS, 0.0)
 
     with mujoco.viewer.launch_passive(model, data, show_right_ui=False) as viewer:
         while viewer.is_running():
@@ -141,6 +146,12 @@ def run_viewer(model: mujoco.MjModel, data: mujoco.MjData) -> None:
                 mujoco.mj_forward(model, data)
                 report = calculate_controls(model, data)
                 mujoco.mj_step(model, data)
+                update_rotor_visuals(
+                    model,
+                    dict.fromkeys(ROTOR_SPIN_DIRECTIONS, report["thrust"] / 4.0),
+                    rotor_phase,
+                )
+                mujoco.mj_forward(model, data)
             viewer.sync()
 
             if data.time >= next_report_time:
@@ -207,24 +218,26 @@ def run_sitl_viewer(
         origin_altitude_m=altitude,
     )
     try:
-        rotor_phase = {
-            "thrust_fl": 0.0,
-            "thrust_fr": 0.0,
-            "thrust_rl": 0.0,
-            "thrust_rr": 0.0,
-        }
+        rotor_phase = dict.fromkeys(ROTOR_SPIN_DIRECTIONS, 0.0)
         with mujoco.viewer.launch_passive(
             model,
             data,
             show_right_ui=False,
         ) as viewer:
             next_report_time = 1.0
+            next_render_time = time.monotonic()
             while viewer.is_running():
                 with viewer.lock():
                     applied = transport.step_once(real_time_sync=real_time_sync)
-                    update_rotor_visuals(model, applied, rotor_phase)
+                    update_rotor_visuals(
+                        model, applied, rotor_phase,
+                        armed=transport.last_actuator_armed and not transport.actuator_timed_out,
+                    )
                     mujoco.mj_forward(model, data)
-                viewer.sync()
+                now = time.monotonic()
+                if now >= next_render_time:
+                    viewer.sync()
+                    next_render_time = now + 1.0 / 60.0
 
                 if data.time >= next_report_time:
                     print(
@@ -243,17 +256,31 @@ def update_rotor_visuals(
     model: mujoco.MjModel,
     applied: dict[str, float],
     rotor_phase: dict[str, float],
+    armed: bool | None = None,
 ) -> None:
+    """Animate propellers without changing physical actuator outputs.
+
+    SITL passes the current arm state, including armed idle at zero thrust.
+    Standalone callers can omit it to animate only rotors producing thrust.
+    """
     for name, direction in ROTOR_SPIN_DIRECTIONS.items():
         actuator_id = model.actuator(name).id
         max_thrust = float(model.actuator_ctrlrange[actuator_id, 1])
-        output = applied[name] / max_thrust if max_thrust > 0 else 0.0
+        output = clamp(applied[name] / max_thrust, 0.0, 1.0) if max_thrust > 0 else 0.0
+        running = armed if armed is not None else output > 0.0
+        spin_hz = (
+            ROTOR_VISUAL_IDLE_HZ + (ROTOR_VISUAL_MAX_HZ - ROTOR_VISUAL_IDLE_HZ) * output
+            if running else 0.0
+        )
         rotor_phase[name] = (
             rotor_phase[name]
-            + direction * 2.0 * math.pi * 100.0 * output
+            + direction * 2.0 * math.pi * spin_hz
             * float(model.opt.timestep)
         ) % (2.0 * math.pi)
         geom_id = model.geom(name.replace("thrust_", "disc_")).id
+        # XML compilation marked these initially aligned geoms BODYROT. MuJoCo
+        # otherwise skips geom_quat when computing the rendered world rotation.
+        model.geom_sameframe[geom_id] = mujoco.mjtSameFrame.mjSAMEFRAME_NONE
         half_angle = rotor_phase[name] * 0.5
         model.geom_quat[geom_id] = (
             math.cos(half_angle),

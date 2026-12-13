@@ -1,0 +1,39 @@
+<mujoco model="portable_hexacopter">
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+  <worldbody>
+    <light pos="0 0 5"/>
+    <geom type="plane" size="10 10 0.1" rgba="0.25 0.3 0.35 1"/>
+    <body name="hex_vehicle" pos="0 0 0.08" quat="0.7071067812 0 0 0.7071067812">
+      <freejoint name="hex_free"/>
+      <inertial pos="0 0 0" mass="2" diaginertia="0.15 0.15 0.25"/>
+      <geom type="box" size="0.15 0.15 0.06" rgba="0.2 0.45 0.6 1"/>
+      <site name="imu_center" pos="0 0 0"/>
+      <site name="range_down" pos="0 0 -0.065" quat="0 1 0 0"/>
+      <site name="rotor_a" pos="0.45 0 0"/>
+      <site name="rotor_b" pos="0.225 0.38971143 0"/>
+      <site name="rotor_c" pos="-0.225 0.38971143 0"/>
+      <site name="rotor_d" pos="-0.45 0 0"/>
+      <site name="rotor_e" pos="-0.225 -0.38971143 0"/>
+      <site name="rotor_f" pos="0.225 -0.38971143 0"/>
+      <geom type="cylinder" pos="0.45 0 0" size="0.11 0.004" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.225 0.38971143 0" size="0.11 0.004" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.225 0.38971143 0" size="0.11 0.004" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.45 0 0" size="0.11 0.004" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.225 -0.38971143 0" size="0.11 0.004" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.225 -0.38971143 0" size="0.11 0.004" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="motor_a" site="rotor_a" gear="0 0 1 0 0 0.04" ctrlrange="0 12"/>
+    <general name="motor_b" site="rotor_b" gear="0 0 1 0 0 -0.04" ctrlrange="0 12"/>
+    <general name="motor_c" site="rotor_c" gear="0 0 1 0 0 0.04" ctrlrange="0 12"/>
+    <general name="motor_d" site="rotor_d" gear="0 0 1 0 0 -0.04" ctrlrange="0 12"/>
+    <general name="motor_e" site="rotor_e" gear="0 0 1 0 0 0.04" ctrlrange="0 12"/>
+    <general name="motor_f" site="rotor_f" gear="0 0 1 0 0 -0.04" ctrlrange="0 12"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="hex_accel" site="imu_center"/>
+    <gyro name="hex_gyro" site="imu_center"/>
+    <rangefinder name="hex_range" site="range_down"/>
+  </sensor>
+</mujoco>

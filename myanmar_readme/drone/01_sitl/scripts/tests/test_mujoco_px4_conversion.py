@@ -129,6 +129,14 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
         np.testing.assert_allclose(payload.position_ned_m, (0.0, 0.0, -0.23))
         self.assertEqual(payload.attitude_quaternion_ned_frd_wxyz.shape, (4,))
 
+    def test_gps_and_barometer_share_msl_altitude(self):
+        payload = build_px4_hil_sensor_payload(
+            self.model, self.data, origin_altitude_m=50.0,
+        )
+        self.assertAlmostEqual(payload.barometer_altitude_m, 50.23)
+        self.assertAlmostEqual(payload.barometer_altitude_m, payload.altitude_msl_m)
+        self.assertLess(payload.barometer_pressure_pa, 101325.0)
+
     def test_parse_and_disarm_hil_actuator_payload(self):
         payload = parse_px4_hil_actuator_payload(
             time_usec=2000,
@@ -164,6 +172,8 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
 
     def test_propeller_visuals_rotate_only_with_motor_output(self):
         model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+        data = mujoco.MjData(model)
+        mujoco.mj_forward(model, data)
         phase = {
             "thrust_fl": 0.0,
             "thrust_fr": 0.0,
@@ -178,6 +188,10 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
             name: model.geom_quat[geom_id].copy()
             for name, geom_id in geom_ids.items()
         }
+        initial_world_rotations = {
+            name: data.geom_xmat[geom_id].copy()
+            for name, geom_id in geom_ids.items()
+        }
 
         update_rotor_visuals(model, {name: 0.0 for name in phase}, phase)
         np.testing.assert_allclose(
@@ -186,11 +200,44 @@ class MuJoCoPX4ConversionTests(unittest.TestCase):
         )
 
         update_rotor_visuals(model, {name: 7.5 for name in phase}, phase)
+        mujoco.mj_forward(model, data)
         self.assertTrue(all(value != 0.0 for value in phase.values()))
         for name, geom_id in geom_ids.items():
             self.assertFalse(
                 np.allclose(model.geom_quat[geom_id], initial_quaternions[name])
             )
+            # Changing model.geom_quat alone is insufficient when MuJoCo's
+            # compiled same-frame optimization still bypasses that quaternion.
+            self.assertFalse(
+                np.allclose(data.geom_xmat[geom_id], initial_world_rotations[name])
+            )
+
+    def test_armed_idle_rotates_and_disarm_freezes_without_changing_thrust(self):
+        model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+        data = mujoco.MjData(model)
+        names = ("thrust_fl", "thrust_fr", "thrust_rl", "thrust_rr")
+        phase = dict.fromkeys(names, 0.0)
+        output = dict.fromkeys(names, 0.0)
+        update_rotor_visuals(model, output, phase, armed=True)
+        self.assertTrue(all(value != 0.0 for value in phase.values()))
+        idle_phase = phase.copy()
+        # A disarm overrides even nonzero/stale visual inputs.
+        update_rotor_visuals(model, dict.fromkeys(names, 15.0), phase, armed=False)
+        self.assertEqual(phase, idle_phase)
+        np.testing.assert_array_equal(data.ctrl, np.zeros(4))
+        self.assertEqual(output, dict.fromkeys(names, 0.0))
+
+    def test_flight_spins_faster_than_idle_with_opposite_rotor_directions(self):
+        model = mujoco.MjModel.from_xml_path(str(MODEL_PATH))
+        names = ("thrust_fl", "thrust_fr", "thrust_rl", "thrust_rr")
+        idle_phase = dict.fromkeys(names, 0.0)
+        flight_phase = idle_phase.copy()
+        update_rotor_visuals(model, dict.fromkeys(names, 0.0), idle_phase, armed=True)
+        update_rotor_visuals(model, dict.fromkeys(names, 7.5), flight_phase, armed=True)
+        self.assertGreater(flight_phase["thrust_fl"], idle_phase["thrust_fl"])
+        self.assertAlmostEqual(flight_phase["thrust_fl"], flight_phase["thrust_rr"])
+        self.assertAlmostEqual(flight_phase["thrust_fr"], flight_phase["thrust_rl"])
+        self.assertAlmostEqual(flight_phase["thrust_fl"] + flight_phase["thrust_fr"], 2 * np.pi)
 
 
 if __name__ == "__main__":

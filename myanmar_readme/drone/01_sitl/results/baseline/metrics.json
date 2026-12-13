@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "failure": null,
+  "completed_land_and_disarm": true,
+  "model_path": "/home/mr_robot/Desktop/Git/mujoco/myanmar_readme/drone/box_frame_catchy_drone.xml",
+  "ground_z_m": 0.22189224457978438,
+  "target_enu_m": [
+    -4.68211931292695e-13,
+    -3.3859577038886104e-14,
+    2.2218922445797844
+  ],
+  "hover_requested_seconds": 30.0,
+  "limits": {
+    "max_altitude_error_m": 0.2,
+    "max_horizontal_error_m": 0.25,
+    "max_tilt_deg": 5.0,
+    "max_speed_mps": 0.3
+  },
+  "hover": {
+    "duration_s": 29.948000000024525,
+    "sample_count": 600,
+    "max_altitude_error_m": 0.01205879367141982,
+    "altitude_rmse_m": 0.007900229390113063,
+    "max_horizontal_error_m": 0.14400200172109448,
+    "max_tilt_deg": 0.15854310779130792,
+    "max_speed_mps": 0.028096055888117876,
+    "mean_motor_thrust_n": {
+      "fl": 8.447500318288803,
+      "fr": 8.447350320219993,
+      "rl": 8.447425319254398,
+      "rr": 8.447300320863723
+    },
+    "passed": true
+  },
+  "recovery_last_5_seconds": null,
+  "disturbance_newtons": 0.0,
+  "command_acknowledgments": [
+    {
+      "time_s": 1.5180000000000011,
+      "command": 211,
+      "result": 0
+    },
+    {
+      "time_s": 8.009999999999344,
+      "command": 400,
+      "result": 0
+    },
+    {
+      "time_s": 8.513999999999513,
+      "command": 22,
+      "result": 0
+    },
+    {
+      "time_s": 13.502000000001178,
+      "command": 22,
+      "result": 0
+    },
+    {
+      "time_s": 55.19400000002149,
+      "command": 21,
+      "result": 0
+    },
+    {
+      "time_s": 59.706000000027004,
+      "command": 400,
+      "result": 0
+    }
+  ],
+  "wall_seconds": 69.31895798699998
+}

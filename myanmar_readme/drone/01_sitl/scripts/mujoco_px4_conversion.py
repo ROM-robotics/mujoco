@@ -280,10 +280,11 @@ def read_px4_barometer_payload(
     model: mujoco.MjModel,
     data: mujoco.MjData,
     sea_level_pressure_pa: float = 101325.0,
+    origin_altitude_m: float = 0.0,
 ) -> PX4BarometerPayload:
-    """Build barometric payload from MuJoCo altitude."""
+    """Build pressure and MSL altitude using the same origin as GPS."""
     state = read_drone_state(model, data)
-    altitude_m = float(state.position_ned_m[2] * -1.0)
+    altitude_m = origin_altitude_m - float(state.position_ned_m[2])
     pressure_pa = (
         sea_level_pressure_pa
         * (1.0 - altitude_m / 44330.0) ** 5.255
@@ -330,6 +331,7 @@ def build_px4_hil_sensor_payload(
         model,
         data,
         sea_level_pressure_pa=sea_level_pressure_pa,
+        origin_altitude_m=origin_altitude_m,
     )
     magnetometer = read_px4_magnetometer_payload(
         model,
@@ -372,6 +374,8 @@ def parse_px4_hil_actuator_payload(
     names = list(actuator_names)
     if len(control_values) < len(names):
         raise ValueError("HIL actuator controls do not contain all rotor outputs")
+    if not np.all(np.isfinite(control_values[:len(names)])):
+        raise ValueError("HIL actuator controls must be finite")
     normalized_outputs = {
         name: min(1.0, max(0.0, float(control_values[index])))
         for index, name in enumerate(names)

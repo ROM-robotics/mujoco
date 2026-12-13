@@ -1,0 +1,94 @@
+PX4 per-model runtime and compatibility report: /tmp/mujoco_px4_Exj1cm
+INFO  [px4] instance: 0
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh etc/init.d-posix/rcS 0
+env SYS_AUTOSTART: 10016
+INFO  [param] selected parameter default file parameters.bson
+INFO  [param] selected parameter backup file parameters_backup.bson
+  SYS_AUTOCONFIG: curr: 0 -> new: 1
+  CA_ROTOR0_PX: curr: 0.0000 -> new: 0.4500
+  CA_ROTOR1_PX: curr: 0.0000 -> new: 0.2250
+  CA_ROTOR1_PY: curr: 0.0000 -> new: -0.3897
+  CA_ROTOR2_PX: curr: 0.0000 -> new: -0.2250
+  CA_ROTOR3_PX: curr: 0.0000 -> new: -0.4500
+  CA_ROTOR2_PY: curr: 0.0000 -> new: -0.3897
+  CA_ROTOR4_PX: curr: 0.0000 -> new: -0.2250
+  CA_ROTOR5_PX: curr: 0.0000 -> new: 0.2250
+  CA_ROTOR4_PY: curr: 0.0000 -> new: 0.3897
+  CA_ROTOR5_PY: curr: 0.0000 -> new: 0.3897
+  MAV_TYPE: curr: 0 -> new: 13
+  PWM_MAIN_FUNC1: curr: 0 -> new: 101
+  PWM_MAIN_FUNC3: curr: 0 -> new: 102
+  MPC_THR_HOVER: curr: 0.5000 -> new: 0.2725
+  PWM_MAIN_FUNC5: curr: 0 -> new: 103
+  PWM_MAIN_FUNC7: curr: 0 -> new: 104
+  CA_ROTOR_COUNT: curr: 0 -> new: 6
+  CA_ROTOR0_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR0_KM: curr: 0.0500 -> new: -0.0400
+  PWM_MAIN_FUNC9: curr: 0 -> new: 105
+  CA_ROTOR1_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR2_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR1_KM: curr: 0.0500 -> new: 0.0400
+  CA_ROTOR2_KM: curr: 0.0500 -> new: -0.0400
+  PWM_MAIN_FUNC11: curr: 0 -> new: 106
+  CA_ROTOR3_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR4_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR3_KM: curr: 0.0500 -> new: 0.0400
+  CA_ROTOR5_CT: curr: 6.5000 -> new: 1.0000
+  CA_ROTOR4_KM: curr: 0.0500 -> new: -0.0400
+  CA_ROTOR5_KM: curr: 0.0500 -> new: 0.0400
+  SYS_AUTOSTART: curr: 0 -> new: 10016
+  CAL_ACC0_ID: curr: 0 -> new: 1310988
+  CAL_GYRO0_ID: curr: 0 -> new: 1310988
+  CAL_ACC1_ID: curr: 0 -> new: 1310996
+  CAL_GYRO1_ID: curr: 0 -> new: 1310996
+  CAL_ACC2_ID: curr: 0 -> new: 1311004
+  CAL_GYRO2_ID: curr: 0 -> new: 1311004
+  CAL_MAG0_ID: curr: 0 -> new: 197388
+  CAL_MAG0_PRIO: curr: -1 -> new: 50
+  CAL_MAG1_ID: curr: 0 -> new: 197644
+  CAL_MAG1_PRIO: curr: -1 -> new: 50
+  SENS_BOARD_X_OFF: curr: 0.0000 -> new: 0.0000
+  SENS_DPRES_OFF: curr: 0.0000 -> new: 0.0010
+INFO  [dataman] data manager file './dataman' size is 1208528 bytes
+INFO  [init] PX4_SIM_HOSTNAME: localhost
+INFO  [simulator_mavlink] Waiting for simulator to accept connection on TCP port 4560
+SITL transport ready: tcpin:0.0.0.0:4560; waiting for PX4 actuator stream
+INFO  [simulator_mavlink] Simulator connected on TCP port 4560.
+INFO  [lockstep_scheduler] setting initial absolute time to 4000 us
+INFO  [commander] LED: open /dev/led0 failed (22)
+PX4 actuator stream connected
+INFO  [uxrce_dds_client] init UDP agent IP:127.0.0.1, port:8888
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 18570 remote port 14550
+INFO  [mavlink] mode: Onboard, data rate: 4000000 B/s on udp port 14580 remote port 14540
+INFO  [tone_alarm] home set
+INFO  [mavlink] mode: Onboard, data rate: 4000 B/s on udp port 14280 remote port 14030
+INFO  [mavlink] mode: Gimbal, data rate: 400000 B/s on udp port 13030 remote port 13280
+INFO  [logger] logger started (mode=all)
+INFO  [logger] Start file log (type: full)
+INFO  [logger] [logger] ./log/2026-12-13/03_59_12.ulg	
+INFO  [logger] Opened full log file: ./log/2026-12-13/03_59_12.ulg
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [px4] Startup script returned successfully
+t=1.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+t=2.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+t=3.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+INFO  [commander] [32mReady for takeoff![0m
+t=4.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+t=5.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+t=6.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+t=7.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+t=8.00s motor_a=0.000 motor_b=0.000 motor_c=0.000 motor_d=0.000 motor_e=0.000 motor_f=0.000
+
+PX4 Exiting...
+Exiting NOW.

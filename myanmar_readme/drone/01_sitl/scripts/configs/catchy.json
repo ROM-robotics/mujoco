@@ -1,0 +1,13 @@
+{
+  "model_path": "../../../box_frame_catchy_drone.xml",
+  "body_name": "capture_drone",
+  "free_joint_name": "root_free",
+  "world_frame": "ENU",
+  "body_frame": "FLU",
+  "rotors": [
+    {"actuator": "thrust_fr", "channel": 0, "visual_geom": "disc_fr"},
+    {"actuator": "thrust_rl", "channel": 1, "visual_geom": "disc_rl"},
+    {"actuator": "thrust_fl", "channel": 2, "visual_geom": "disc_fl"},
+    {"actuator": "thrust_rr", "channel": 3, "visual_geom": "disc_rr"}
+  ]
+}
